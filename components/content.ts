@@ -18,7 +18,7 @@ export const JOBS = [
 ] as const;
 export const SCALE = { from: m(2019, 6), to: m(2027, 1) };
 
-type Job = { company: string; note: string; role: string; dates: string; text: string; stack: string };
+type Job = { company: string; note: string; role: string; dates: string; text: string; stack: string; proof: string; links?: { href: string; label: string }[] };
 type Case = { tag: string; title: string; text: string; did: string; stack: string[]; fact?: { n: string; l: string }[]; link?: { href: string; label: string } };
 
 type Dict = {
@@ -63,7 +63,7 @@ const aiCaseEn: Case = {
 };
 
 const en: Dict = {
-  title: "Hayk Grigoryan · Full-stack developer (Laravel, React, Vue) · Yerevan",
+  title: "Full-stack developer Laravel, React · Yerevan | Hayk Grigoryan",
   description:
     "Full-stack developer in Yerevan, 6+ years. Laravel/PHP backends, React/Next.js and Vue/Nuxt frontends, payments, bank gateways, queues and Redis. Open to remote.",
   skip: "Skip to content",
@@ -84,6 +84,8 @@ const en: Dict = {
       dates: "Oct 2025 – Oct 2026",
       text: "Fintech products with a Laravel/PHP backend and Vue 3 and React frontends. Payment and transaction logic on queues and Redis. Claude Code agents in daily development and testing.",
       stack: "Laravel · PHP · Vue 3 · React · Redis · MySQL",
+      proof: "A year on a fintech product team, fully remote from Yerevan.",
+      links: [{ href: "https://pusk.ru/", label: "pusk.ru" }],
     },
     golden: {
       company: "Golden SB Tech Group",
@@ -92,6 +94,7 @@ const en: Dict = {
       dates: "Feb 2024 – Sep 2025",
       text: "Payment systems and custom bank gateways in Laravel and plain PHP. Admin dashboards and transaction logic in Vue 3 with Inertia, backed by queues and Redis.",
       stack: "Laravel · Vue 3 · Inertia · PHP · Redis · MySQL",
+      proof: "Built the bank gateways and the dashboards operators used every day.",
     },
     global: {
       company: "Global Solution LLC",
@@ -100,6 +103,8 @@ const en: Dict = {
       dates: "Jan 2021 – Jan 2024",
       text: "Frontend and backend for itender.am: document generation, forms, uploads, parsing of tender sources, search filters. Also React + Laravel features for a chess education platform.",
       stack: "Nuxt · Vue · React · Laravel · PostgreSQL",
+      proof: "itender.am is live with about 179,000 tenders and ~2M lots.",
+      links: [{ href: "https://itender.am/", label: "itender.am" }, { href: "https://chessmasterpro.com/", label: "chessmasterpro.com" }],
     },
     profit: {
       company: "Profit Development",
@@ -108,6 +113,7 @@ const en: Dict = {
       dates: "Dec 2019 – Dec 2021",
       text: "Small and mid-sized apps for clients abroad, mostly Laravel + Vue. A new codebase every few weeks, which taught me to read other people's code fast.",
       stack: "Laravel · Vue · React · MySQL",
+      proof: "Two years of short client projects, each in a codebase I hadn't seen before.",
     },
   },
   studio: "Since Nov 2026 I also take small freelance web projects through my own studio, pusk.live.",
@@ -176,7 +182,7 @@ const en: Dict = {
 };
 
 const ru: Dict = {
-  title: "Айк Григорян · Full-stack разработчик (Laravel, React, Vue) · Ереван",
+  title: "Full-stack разработчик Laravel, React · Ереван | Айк Григорян",
   description:
     "Full-stack разработчик из Еревана, 6+ лет. Laravel/PHP бэкенд, React/Next.js и Vue/Nuxt фронтенд, платежи, банковские шлюзы, очереди и Redis. Открыт к удалёнке.",
   skip: "К содержимому",
@@ -197,6 +203,8 @@ const ru: Dict = {
       dates: "окт 2025 – окт 2026",
       text: "Финтех-продукты: бэкенд на Laravel/PHP, фронтенд на Vue 3 и React. Логика платежей и транзакций на очередях и Redis. Агенты Claude Code в ежедневной разработке и тестировании.",
       stack: "Laravel · PHP · Vue 3 · React · Redis · MySQL",
+      proof: "Год в продуктовой финтех-команде, полностью удалённо из Еревана.",
+      links: [{ href: "https://pusk.ru/", label: "pusk.ru" }],
     },
     golden: {
       company: "Golden SB Tech Group",
@@ -205,6 +213,7 @@ const ru: Dict = {
       dates: "фев 2024 – сен 2025",
       text: "Платёжные системы и собственные банковские шлюзы на Laravel и чистом PHP. Админки и логика транзакций на Vue 3 с Inertia, очереди и Redis.",
       stack: "Laravel · Vue 3 · Inertia · PHP · Redis · MySQL",
+      proof: "Сделал банковские шлюзы и админки, в которых операторы работали каждый день.",
     },
     global: {
       company: "Global Solution LLC",
@@ -213,6 +222,8 @@ const ru: Dict = {
       dates: "янв 2021 – янв 2024",
       text: "Фронтенд и бэкенд itender.am: генерация документов, формы, загрузка файлов, парсинг источников тендеров, фильтры поиска. Плюс фичи на React + Laravel для платформы обучения шахматам.",
       stack: "Nuxt · Vue · React · Laravel · PostgreSQL",
+      proof: "itender.am работает: около 179 000 тендеров и ~2 млн лотов.",
+      links: [{ href: "https://itender.am/", label: "itender.am" }, { href: "https://chessmasterpro.com/", label: "chessmasterpro.com" }],
     },
     profit: {
       company: "Profit Development",
@@ -221,6 +232,7 @@ const ru: Dict = {
       dates: "дек 2019 – дек 2021",
       text: "Небольшие и средние приложения для зарубежных клиентов, в основном Laravel + Vue. Новый проект каждые несколько недель, поэтому быстро научился разбираться в чужом коде.",
       stack: "Laravel · Vue · React · MySQL",
+      proof: "Два года коротких проектов, каждый раз в незнакомом коде.",
     },
   },
   studio: "С ноября 2026 также беру небольшие веб-проекты через свою студию pusk.live.",

@@ -11,6 +11,7 @@ export const viewport: Viewport = {
 export function meta(locale: Locale): Metadata {
   const t = DICT[locale];
   const url = locale === "en" ? `${SITE}/` : `${SITE}/ru/`;
+  const og = `${SITE}/${locale === "en" ? "og.png" : "og-ru.png"}`;
   return {
     metadataBase: new URL(SITE),
     title: t.title,
@@ -23,9 +24,9 @@ export function meta(locale: Locale): Metadata {
       description: t.description,
       siteName: "Hayk Grigoryan",
       locale: locale === "en" ? "en_US" : "ru_RU",
-      images: [{ url: `${SITE}/og.png`, width: 1200, height: 630, alt: t.title }],
+      images: [{ url: og, width: 1200, height: 630, alt: t.title }],
     },
-    twitter: { card: "summary_large_image", title: t.title, description: t.description, images: [`${SITE}/og.png`] },
+    twitter: { card: "summary_large_image", title: t.title, description: t.description, images: [og] },
     icons: { icon: "/favicon.svg" },
     authors: [{ name: "Hayk Grigoryan" }],
   };

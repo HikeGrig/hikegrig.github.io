@@ -36,8 +36,8 @@
   --color-on-accent: var(--on-accent);
   --color-warn: var(--warn);
   --color-err: var(--err);
-  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jb), ui-monospace, monospace;
 }
 
 html {
@@ -106,7 +106,7 @@ body {
   .sidenav:hover, .sidenav[aria-current] { color: var(--fg); }
   .sidenav:hover .sidenav-line, .sidenav[aria-current] .sidenav-line { width: 4rem; }
 
-  .pulse { width: 8px; height: 8px; border-radius: 9999px; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); animation: pulse 2.4s ease-out infinite; }
+  .pulse { flex-shrink: 0; width: 8px; height: 8px; border-radius: 9999px; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); animation: pulse 2.4s ease-out infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
   @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 
@@ -155,4 +155,22 @@ body {
 
   .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none; background: var(--fg); color: var(--bg); padding: .5rem 1rem; border-radius: .5rem; font-size: .85rem; transition: opacity .2s, transform .3s cubic-bezier(.22,1,.36,1); z-index: 60; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@layer components {
+  .copybtn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .85rem; color: var(--muted); transition: color .2s; text-align: left; }
+  .copybtn:hover { color: var(--fg); }
+
+  .facts { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .facts li { border: 1px solid var(--line); border-radius: 9999px; padding: .15rem .65rem; font-size: .78rem; color: var(--muted); }
+
+  .proofcard { display: block; padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; transition: border-color .2s, background-color .2s; }
+  .proofcard:hover { border-color: var(--accent); background: var(--surface); }
+
+  .case { display: grid; gap: .9rem; margin-bottom: 1.5rem; padding: 1.1rem 1.2rem; border-left: 2px solid var(--accent); background: var(--surface); border-radius: 0 .6rem .6rem 0; font-size: .92rem; }
+  .case dt { font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .case dd { margin-top: .15rem; text-wrap: pretty; }
+
+  .mcta { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; display: flex; gap: .5rem; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  .mcta.show { transform: none; }
 }

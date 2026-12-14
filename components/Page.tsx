@@ -1,11 +1,13 @@
 import ActiveNav from "./ActiveNav";
 import Code from "./Code";
 import CommandPalette, { type Cmd } from "./CommandPalette";
+import CopyEmail from "./CopyEmail";
+import MobileCta from "./MobileCta";
 import Pipeline from "./Pipeline";
 import ThemeToggle from "./ThemeToggle";
 import { DICT, EMAIL, GITHUB, JOBS, LINKEDIN, PHONE, PHONE_HREF, SCALE, type Locale } from "./content";
 import { CODE, demos } from "./demos";
-import { EXTRA } from "./extra";
+import { EXTRA, type Case } from "./extra";
 
 const pct = (v: number) => `${(((v - SCALE.from) / (SCALE.to - SCALE.from)) * 100).toFixed(2)}%`;
 const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
@@ -25,6 +27,16 @@ function Head({ id, kicker, title, intro }: { id: string; kicker?: string; title
       <h2 id={`${id}-h`} className="mt-2 text-2xl font-semibold tracking-tight text-balance md:text-[1.75rem]">{title}</h2>
       {intro && <p className="mt-3 text-muted text-pretty">{intro}</p>}
     </header>
+  );
+}
+
+function CaseBlock({ c, labels }: { c: Case; labels: { problem: string; did: string; result: string } }) {
+  return (
+    <dl className="case">
+      <div><dt>{labels.problem}</dt><dd>{c.problem}</dd></div>
+      <div><dt>{labels.did}</dt><dd>{c.did}</dd></div>
+      <div><dt>{labels.result}</dt><dd className="font-medium">{c.result}</dd></div>
+    </dl>
   );
 }
 
@@ -60,7 +72,7 @@ export default function Page({ locale }: { locale: Locale }) {
       <a href="#main" className="skip">{t.skip}</a>
       <div className="mx-auto min-h-screen max-w-6xl px-5 md:px-10 lg:flex lg:gap-16 lg:px-12">
         {/* ---------- Left: who + where to go ---------- */}
-        <header className="flex flex-col pt-6 lg:sticky lg:top-0 lg:h-screen lg:w-[44%] lg:shrink-0 lg:justify-between lg:py-20">
+        <header id="top" className="flex flex-col pt-6 lg:sticky lg:top-0 lg:h-screen lg:w-[44%] lg:shrink-0 lg:justify-between lg:py-20">
           <div>
             <div className="flex items-center justify-between lg:hidden">
               <span className="font-mono text-xs text-muted">hikegrig.github.io</span>
@@ -83,15 +95,20 @@ export default function Page({ locale }: { locale: Locale }) {
               </div>
             </div>
             <p className="mt-6 max-w-sm text-lg text-pretty">{x.short}</p>
+            <ul className="facts mt-5 max-w-md">
+              {x.facts.map((f) => <li key={f}>{f}</li>)}
+            </ul>
             <p className="mt-4 flex items-center gap-2 text-sm text-muted">
               <span className="pulse" aria-hidden="true" />
               {x.status}
             </p>
+            <p className="mt-2 max-w-md text-sm text-muted text-pretty">{x.lastRole}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a className="btn btn-primary" href={`mailto:${EMAIL}`}>{t.ctaEmail}</a>
               <a className="btn btn-ghost" href="/Hayk-Grigoryan-CV.pdf" download>{t.ctaCv}</a>
             </div>
-            <div className="mt-12 hidden lg:block">
+            <CopyEmail label={x.copy.label} done={x.copy.done} className="mt-2" />
+            <div className="mt-10 hidden lg:block">
               <ActiveNav items={x.nav} label={x.navLabel} />
             </div>
           </div>
@@ -110,16 +127,37 @@ export default function Page({ locale }: { locale: Locale }) {
         </header>
 
         {/* ---------- Right: the work ---------- */}
-        <main id="main" className="pb-16 pt-16 lg:w-[56%] lg:py-20">
+        <main id="main" className="pb-28 pt-16 lg:w-[56%] lg:py-20">
           <section id="about" aria-labelledby="about-h" className="sect">
             <MobileLabel id="about-h">{x.nav[0].label}</MobileLabel>
+            <h3 className="sr-only">{x.proof.title}</h3>
+            <dl className="mb-4 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
+              {x.proof.nums.map((n) => (
+                <div key={n.l} className="grid content-start bg-bg p-4">
+                  <dt className="mt-1 text-xs leading-snug text-muted text-pretty">{n.l}</dt>
+                  <dd className="order-first font-mono text-2xl font-semibold tracking-tight md:text-3xl">{n.n}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="mb-10 grid gap-2 sm:grid-cols-3">
+              {x.proof.cases.map((c) => (
+                <li key={c.href}>
+                  <a href={c.href} className="proofcard h-full">
+                    <span className="block text-sm font-semibold">{c.title} <span aria-hidden="true" className="text-accent">↓</span></span>
+                    <span className="mt-1 block text-xs text-muted text-pretty">{c.line}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
             <div className="grid gap-4 text-muted [&_strong]:text-fg">
               {x.about.map((p, i) => <p key={i} className="text-pretty">{p}</p>)}
             </div>
           </section>
 
           <section id="payments" aria-labelledby="payments-h" className="sect">
-            <Head id="payments" kicker={x.pay.kicker} title={x.pay.title} intro={x.pay.intro} />
+            <Head id="payments" kicker={x.pay.kicker} title={x.pay.title} />
+            <CaseBlock c={x.pay.case} labels={x.caseLabels} />
+            <p className="mb-6 text-muted text-pretty">{x.pay.intro}</p>
             <Pipeline nodes={d.pay.nodes} scenarios={d.pay.scenarios} ui={d.ui} name={x.pay.title} />
             <p className="my-6 text-muted text-pretty">{x.pay.outro}</p>
             <Code
@@ -165,7 +203,13 @@ export default function Page({ locale }: { locale: Locale }) {
                         {job.company} <span className="font-normal text-muted">· {job.note}</span>
                       </h3>
                       <p className="text-sm text-muted">{job.role}</p>
-                      <p className="mt-2 text-sm text-pretty">{job.text}</p>
+                      <p className="mt-2 text-sm font-medium text-pretty"><span aria-hidden="true" className="text-accent">→ </span>{job.proof}</p>
+                      <p className="mt-1 text-sm text-muted text-pretty">{job.text}</p>
+                      {job.links && (
+                        <p className="flex flex-wrap gap-x-4 text-sm">
+                          {job.links.map((l) => <a key={l.href} className="link" href={l.href} rel="noopener">{l.label} <Arrow /></a>)}
+                        </p>
+                      )}
                       <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Stack">
                         {job.stack.split(" · ").map((s) => <li key={s} className="pill">{s}</li>)}
                       </ul>
@@ -179,7 +223,8 @@ export default function Page({ locale }: { locale: Locale }) {
           </section>
 
           <section id="scale" aria-labelledby="scale-h" className="sect">
-            <Head id="scale" kicker={x.scale.kicker} title={x.scale.title} intro={x.scale.intro} />
+            <Head id="scale" kicker={x.scale.kicker} title={x.scale.title} />
+            <CaseBlock c={x.scale.case} labels={x.caseLabels} />
             <dl className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
               <div className="bg-bg p-5">
                 <dt className="sr-only">{locale === "en" ? "tenders" : "тендеров"}</dt>
@@ -205,7 +250,9 @@ export default function Page({ locale }: { locale: Locale }) {
           </section>
 
           <section id="agents" aria-labelledby="agents-h" className="sect">
-            <Head id="agents" kicker={x.team.kicker} title={x.team.title} intro={x.team.intro} />
+            <Head id="agents" kicker={x.team.kicker} title={x.team.title} />
+            <CaseBlock c={x.team.case} labels={x.caseLabels} />
+            <p className="mb-6 text-muted text-pretty">{x.team.intro}</p>
             <Pipeline nodes={d.team.nodes} scenarios={d.team.scenarios} ui={{ ...d.ui, counter: "" }} name={x.team.title} />
             <p className="my-6 text-muted text-pretty">{x.team.outro}</p>
             <Code label={x.codeLabel} note={x.codeNote} files={[{ name: "bin/dispatch", code: CODE.dispatch, lang: "bash" }]} />
@@ -254,6 +301,10 @@ export default function Page({ locale }: { locale: Locale }) {
             <p className="mt-6">
               <a className="inline-flex min-h-11 items-center break-all font-mono text-lg underline decoration-line underline-offset-8 transition-colors duration-200 hover:decoration-accent md:text-xl" href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </p>
+            <div className="mt-1 flex flex-wrap items-center gap-x-6">
+              <CopyEmail label={x.copy.label} done={x.copy.done} />
+              <a className="link text-sm" href="/Hayk-Grigoryan-CV.pdf" download>{t.ctaCv} <Arrow /></a>
+            </div>
             <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
               <div><dt className="text-muted">{t.phone}</dt><dd><a className="link" href={PHONE_HREF}>{PHONE}</a></dd></div>
               <div><dt className="text-muted">LinkedIn</dt><dd><a className="link" href={LINKEDIN} rel="me noopener">hayk-grigoryan</a></dd></div>
@@ -266,6 +317,7 @@ export default function Page({ locale }: { locale: Locale }) {
           </footer>
         </main>
       </div>
+      <MobileCta t={x.mobileCta} />
     </>
   );
 }

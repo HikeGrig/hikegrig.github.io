@@ -1,5 +1,11 @@
-import { DICT, EMAIL, GITHUB, JOBS, LINKEDIN, PHONE, PHONE_HREF, SCALE, type Locale } from "./content";
+import ActiveNav from "./ActiveNav";
+import Code from "./Code";
+import CommandPalette, { type Cmd } from "./CommandPalette";
+import Pipeline from "./Pipeline";
 import ThemeToggle from "./ThemeToggle";
+import { DICT, EMAIL, GITHUB, JOBS, LINKEDIN, PHONE, PHONE_HREF, SCALE, type Locale } from "./content";
+import { CODE, demos } from "./demos";
+import { EXTRA } from "./extra";
 
 const pct = (v: number) => `${(((v - SCALE.from) / (SCALE.to - SCALE.from)) * 100).toFixed(2)}%`;
 const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
@@ -12,249 +18,254 @@ function Arrow() {
   );
 }
 
-function SectionHead({ id, title, intro }: { id: string; title: string; intro?: string }) {
+function Head({ id, kicker, title, intro }: { id: string; kicker?: string; title: string; intro?: string }) {
   return (
-    <div className="mb-8 md:mb-12">
-      <h2 id={id} className="text-2xl md:text-3xl font-semibold tracking-tight text-balance scroll-mt-24">
-        {title}
-      </h2>
-      {intro && <p className="mt-3 text-muted max-w-xl text-pretty">{intro}</p>}
-    </div>
+    <header className="mb-6">
+      {kicker && <p className="font-mono text-xs uppercase tracking-wider text-accent">{kicker}</p>}
+      <h2 id={`${id}-h`} className="mt-2 text-2xl font-semibold tracking-tight text-balance md:text-[1.75rem]">{title}</h2>
+      {intro && <p className="mt-3 text-muted text-pretty">{intro}</p>}
+    </header>
   );
+}
+
+function MobileLabel({ id, children }: { id: string; children: React.ReactNode }) {
+  // section label shown only on small screens, where the side nav is hidden
+  return <h2 id={id} className="mb-4 font-mono text-xs uppercase tracking-wider text-muted lg:sr-only">{children}</h2>;
 }
 
 export default function Page({ locale }: { locale: Locale }) {
   const t = DICT[locale];
+  const x = EXTRA[locale];
+  const d = demos(locale);
+  const name = locale === "en" ? "Hayk Grigoryan" : "Айк Григорян";
   const other = locale === "en" ? { href: "/ru/", label: "RU", name: "Русский" } : { href: "/", label: "EN", name: "English" };
+
+  const cmds: Cmd[] = [
+    ...(["about", "payments", "work", "scale", "agents", "contact"] as const).map((id, i) => ({
+      id,
+      label: x.cmd[(["about", "pay", "work", "scale", "team", "contact"] as const)[i]],
+      group: x.groups.go,
+      href: `#${id}`,
+    })),
+    { id: "email", label: x.cmd.email, group: x.groups.act, action: "copy-email", hint: EMAIL },
+    { id: "cv", label: x.cmd.cv, group: x.groups.act, href: "/Hayk-Grigoryan-CV.pdf" },
+    { id: "theme", label: x.cmd.theme, group: x.groups.act, action: "theme" },
+    { id: "lang", label: x.cmd.lang, group: x.groups.act, href: other.href },
+    { id: "github", label: x.cmd.github, group: x.groups.links, href: GITHUB, hint: "github.com/HikeGrig" },
+    { id: "linkedin", label: x.cmd.linkedin, group: x.groups.links, href: LINKEDIN },
+  ];
 
   return (
     <>
       <a href="#main" className="skip">{t.skip}</a>
-      <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
-        <div className="wrap flex h-14 items-center justify-between gap-4">
-          <a href={locale === "en" ? "/" : "/ru/"} className="font-semibold tracking-tight rounded-sm">
-            {locale === "en" ? "Hayk Grigoryan" : "Айк Григорян"}
-          </a>
-          <nav aria-label={locale === "en" ? "Sections" : "Разделы"} className="hidden md:flex gap-6 text-sm text-muted">
-            <a className="navlink" href="#work">{t.nav.work}</a>
-            <a className="navlink" href="#cases">{t.nav.cases}</a>
-            <a className="navlink" href="#stack">{t.nav.stack}</a>
-            <a className="navlink" href="#contact">{t.nav.contact}</a>
-          </nav>
-          <div className="flex items-center gap-1">
-            <a href={other.href} hrefLang={locale === "en" ? "ru" : "en"} lang={locale === "en" ? "ru" : "en"} title={other.name} className="iconbtn font-mono text-xs">
-              {other.label}<span className="sr-only"> · {other.name}</span>
-            </a>
-            <ThemeToggle label={t.theme} />
-          </div>
-        </div>
-      </header>
-
-      <main id="main">
-        {/* Hero */}
-        <section className="wrap pt-12 pb-16 md:pt-24 md:pb-24" aria-labelledby="hero-title">
-          <div className="flex flex-col-reverse gap-8 md:flex-row md:items-center md:justify-between md:gap-16">
-            <div className="max-w-2xl">
-              <p className="font-mono text-sm text-accent">{t.role}</p>
-              <h1 id="hero-title" className="mt-3 text-4xl md:text-6xl font-semibold tracking-tight text-balance">
-                {locale === "en" ? "Hayk Grigoryan" : "Айк Григорян"}
-              </h1>
-              <p className="mt-5 text-lg md:text-xl text-pretty">{t.lead}</p>
-              <p className="mt-4 font-mono text-sm text-muted">PHP/Laravel · React/Next.js · Vue/Nuxt</p>
-              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-                {t.meta.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a className="btn btn-primary" href={`mailto:${EMAIL}`}>{t.ctaEmail}</a>
-                <a className="btn btn-ghost" href="/Hayk-Grigoryan-CV.pdf" download>{t.ctaCv}</a>
+      <div className="mx-auto min-h-screen max-w-6xl px-5 md:px-10 lg:flex lg:gap-16 lg:px-12">
+        {/* ---------- Left: who + where to go ---------- */}
+        <header className="flex flex-col pt-6 lg:sticky lg:top-0 lg:h-screen lg:w-[44%] lg:shrink-0 lg:justify-between lg:py-20">
+          <div>
+            <div className="flex items-center justify-between lg:hidden">
+              <span className="font-mono text-xs text-muted">hikegrig.github.io</span>
+              <div className="flex items-center gap-1">
+                <a href={other.href} hrefLang={locale === "en" ? "ru" : "en"} title={other.name} className="iconbtn font-mono text-xs">
+                  {other.label}<span className="sr-only"> · {other.name}</span>
+                </a>
+                <ThemeToggle label={t.theme} />
               </div>
-              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                <li><a className="link" href={GITHUB} rel="me noopener">GitHub <Arrow /></a></li>
-                <li><a className="link" href={LINKEDIN} rel="me noopener">LinkedIn <Arrow /></a></li>
-                <li><a className="link" href={PHONE_HREF}>{PHONE}</a></li>
-              </ul>
             </div>
-            <picture className="shrink-0">
-              <source srcSet="/hayk.webp" type="image/webp" />
-              <img
-                src="/hayk.jpg"
-                width={160}
-                height={160}
-                alt={locale === "en" ? "Portrait of Hayk Grigoryan" : "Фото Айка Григоряна"}
-                className="size-28 md:size-40 rounded-full border border-line object-cover"
-                fetchPriority="high"
-              />
-            </picture>
+
+            <div className="mt-10 flex items-center gap-4 lg:mt-0">
+              <picture>
+                <source srcSet="/hayk.webp" type="image/webp" />
+                <img src="/hayk.jpg" width={64} height={64} alt={locale === "en" ? "Portrait of Hayk Grigoryan" : "Фото Айка Григоряна"} className="size-16 rounded-full border border-line object-cover" />
+              </picture>
+              <div>
+                <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{name}</h1>
+                <p className="text-muted">{t.role} · PHP/Laravel · React · Vue</p>
+              </div>
+            </div>
+            <p className="mt-6 max-w-sm text-lg text-pretty">{x.short}</p>
+            <p className="mt-4 flex items-center gap-2 text-sm text-muted">
+              <span className="pulse" aria-hidden="true" />
+              {x.status}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a className="btn btn-primary" href={`mailto:${EMAIL}`}>{t.ctaEmail}</a>
+              <a className="btn btn-ghost" href="/Hayk-Grigoryan-CV.pdf" download>{t.ctaCv}</a>
+            </div>
+            <div className="mt-12 hidden lg:block">
+              <ActiveNav items={x.nav} label={x.navLabel} />
+            </div>
           </div>
-        </section>
 
-        {/* Experience */}
-        <section className="border-t border-line py-16 md:py-24" aria-labelledby="work">
-          <div className="wrap">
-            <SectionHead id="work" title={t.expTitle} intro={t.expIntro} />
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+            <a className="link" href={GITHUB} rel="me noopener">GitHub <Arrow /></a>
+            <a className="link" href={LINKEDIN} rel="me noopener">LinkedIn <Arrow /></a>
+            <span className="hidden lg:inline-flex"><CommandPalette items={cmds} t={x.palette} /></span>
+            <span className="hidden items-center gap-1 lg:ml-auto lg:flex">
+              <a href={other.href} hrefLang={locale === "en" ? "ru" : "en"} title={other.name} className="iconbtn font-mono text-xs">
+                {other.label}<span className="sr-only"> · {other.name}</span>
+              </a>
+              <ThemeToggle label={t.theme} />
+            </span>
+          </div>
+        </header>
 
-            {/* Year scale: shows the employers on one line, gaps and overlaps included */}
-            <div className="mb-12 hidden sm:block" aria-hidden="true">
-              <div className="relative h-5 font-mono text-xs text-muted">
+        {/* ---------- Right: the work ---------- */}
+        <main id="main" className="pb-16 pt-16 lg:w-[56%] lg:py-20">
+          <section id="about" aria-labelledby="about-h" className="sect">
+            <MobileLabel id="about-h">{x.nav[0].label}</MobileLabel>
+            <div className="grid gap-4 text-muted [&_strong]:text-fg">
+              {x.about.map((p, i) => <p key={i} className="text-pretty">{p}</p>)}
+            </div>
+          </section>
+
+          <section id="payments" aria-labelledby="payments-h" className="sect">
+            <Head id="payments" kicker={x.pay.kicker} title={x.pay.title} intro={x.pay.intro} />
+            <Pipeline nodes={d.pay.nodes} scenarios={d.pay.scenarios} ui={d.ui} name={x.pay.title} />
+            <p className="my-6 text-muted text-pretty">{x.pay.outro}</p>
+            <Code
+              label={x.codeLabel}
+              note={x.codeNote}
+              files={[
+                { name: "PaymentController.php", code: CODE.idempotency, lang: "php" },
+                { name: "ChargePayment.php", code: CODE.job, lang: "php" },
+                { name: "BankWebhook.php", code: CODE.webhook, lang: "php" },
+              ]}
+            />
+          </section>
+
+          <section id="work" aria-labelledby="work-h" className="sect">
+            <Head id="work" title={t.expTitle} intro={t.expIntro} />
+            <div className="mb-8 hidden sm:block" aria-hidden="true">
+              <div className="relative h-5 font-mono text-[11px] text-muted">
                 {YEARS.map((y) => (
-                  <span key={y} className="absolute -translate-x-1/2" style={{ left: pct((y - 2019) * 12) }}>
-                    {y}
-                  </span>
+                  <span key={y} className="absolute -translate-x-1/2" style={{ left: pct((y - 2019) * 12) }}>{y}</span>
                 ))}
               </div>
-              <div className="relative mt-2 h-[88px] rounded-md border border-line bg-surface">
-                {YEARS.map((y) => (
-                  <span key={y} className="absolute inset-y-0 w-px bg-line" style={{ left: pct((y - 2019) * 12) }} />
-                ))}
+              <div className="relative mt-1 h-[76px] rounded-md border border-line bg-surface">
+                {YEARS.map((y) => <span key={y} className="absolute inset-y-0 w-px bg-line" style={{ left: pct((y - 2019) * 12) }} />)}
                 {JOBS.map((j) => (
                   <div
                     key={j.key}
-                    className={`absolute h-6 rounded-sm px-2 text-xs leading-6 font-medium truncate ${j.key === "pusk" ? "bg-accent text-on-accent" : "bg-fg/80 text-bg"}`}
-                    style={{ left: pct(j.start), width: `calc(${pct(j.end)} - ${pct(j.start)})`, top: j.key === "global" || j.key === "pusk" ? 48 : 16 }}
+                    className={`absolute h-6 truncate rounded-sm px-2 text-[11px] font-medium leading-6 ${j.key === "pusk" ? "bg-accent text-on-accent" : "bg-fg/80 text-bg"}`}
+                    style={{ left: pct(j.start), width: `calc(${pct(j.end)} - ${pct(j.start)})`, top: j.key === "global" || j.key === "pusk" ? 42 : 10 }}
                   >
                     {t.jobs[j.key].company}
                   </div>
                 ))}
               </div>
             </div>
-
-            <ol className="grid gap-10 md:gap-12">
+            <ol className="grid gap-2">
               {JOBS.map((j) => {
                 const job = t.jobs[j.key];
                 return (
-                  <li key={j.key} className="grid gap-2 md:grid-cols-[220px_1fr] md:gap-12">
-                    <p className="font-mono text-sm text-muted md:pt-1">{job.dates}</p>
+                  <li key={j.key} className="job">
+                    <p className="font-mono text-xs text-muted sm:pt-1">{job.dates}</p>
                     <div>
-                      <h3 className="text-lg font-semibold">
+                      <h3 className="font-semibold">
                         {job.company} <span className="font-normal text-muted">· {job.note}</span>
                       </h3>
                       <p className="text-sm text-muted">{job.role}</p>
-                      <p className="mt-3 max-w-2xl text-pretty">{job.text}</p>
-                      <p className="mt-3 font-mono text-xs text-muted">{job.stack}</p>
+                      <p className="mt-2 text-sm text-pretty">{job.text}</p>
+                      <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Stack">
+                        {job.stack.split(" · ").map((s) => <li key={s} className="pill">{s}</li>)}
+                      </ul>
                     </div>
                   </li>
                 );
               })}
             </ol>
-            <p className="mt-10 text-sm text-muted md:pl-[268px]">{t.studio}</p>
-          </div>
-        </section>
+            <p className="mt-4 text-sm text-muted">{t.studio}</p>
+            <a className="link mt-4 text-sm" href="/Hayk-Grigoryan-CV.pdf" download>{t.ctaCv} <Arrow /></a>
+          </section>
 
-        {/* Case studies */}
-        <section className="border-t border-line py-16 md:py-24" aria-labelledby="cases">
-          <div className="wrap">
-            <SectionHead id="cases" title={t.casesTitle} />
-            <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line">
-              {t.cases.map((c) => (
-                <article key={c.title} className="grid gap-6 bg-bg p-6 md:grid-cols-[1fr_1.4fr] md:gap-12 md:p-10">
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-accent">{c.tag}</p>
-                    <h3 className="mt-2 text-xl md:text-2xl font-semibold tracking-tight text-balance">{c.title}</h3>
-                    {c.fact && (
-                      <dl className="mt-6 flex gap-8">
-                        {c.fact.map((f) => (
-                          <div key={f.l}>
-                            <dt className="sr-only">{f.l}</dt>
-                            <dd className="font-mono text-3xl md:text-4xl font-semibold tracking-tight">{f.n}</dd>
-                            <dd className="text-sm text-muted">{f.l}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
-                  </div>
-                  <div>
-                    <p className="text-pretty">{c.text}</p>
-                    <p className="mt-3 text-muted text-pretty">{c.did}</p>
-                    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Stack">
-                      {c.stack.map((s) => (
-                        <li key={s} className="rounded border border-line px-2 py-0.5 font-mono text-xs text-muted">{s}</li>
-                      ))}
-                    </ul>
-                    {c.link && (
-                      <a className="link mt-5 inline-flex items-center gap-1 text-sm" href={c.link.href}>
-                        {c.link.label} <Arrow />
-                      </a>
-                    )}
-                  </div>
-                </article>
+          <section id="scale" aria-labelledby="scale-h" className="sect">
+            <Head id="scale" kicker={x.scale.kicker} title={x.scale.title} intro={x.scale.intro} />
+            <dl className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+              <div className="bg-bg p-5">
+                <dt className="sr-only">{locale === "en" ? "tenders" : "тендеров"}</dt>
+                <dd className="font-mono text-4xl font-semibold tracking-tight">179k</dd>
+                <dd className="text-sm text-muted">{locale === "en" ? "tenders" : "тендеров"}</dd>
+              </div>
+              <div className="bg-bg p-5">
+                <dt className="sr-only">{locale === "en" ? "lots" : "лотов"}</dt>
+                <dd className="font-mono text-4xl font-semibold tracking-tight">~2M</dd>
+                <dd className="text-sm text-muted">{locale === "en" ? "lots" : "лотов"}</dd>
+              </div>
+            </dl>
+            <ol className="mb-6 grid gap-2 text-sm">
+              {x.scale.points.map((p, i) => (
+                <li key={p} className="flex gap-3">
+                  <span className="font-mono text-xs text-accent pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{p}</span>
+                </li>
               ))}
-            </div>
-          </div>
-        </section>
+            </ol>
+            <Code label={x.codeLabel} note={x.codeNote} files={[{ name: "LotListQuery.php", code: CODE.cursor, lang: "php" }]} />
+            <p className="mt-4 font-mono text-xs text-muted">Nuxt · Vue · Laravel · PostgreSQL · REST API</p>
+          </section>
 
-        {/* Stack + GitHub + education */}
-        <section className="border-t border-line py-16 md:py-24" aria-labelledby="stack">
-          <div className="wrap grid gap-16 md:grid-cols-2 md:gap-12">
-            <div>
-              <SectionHead id="stack" title={t.stackTitle} />
-              <dl className="grid gap-5">
-                {t.stack.map((s) => (
-                  <div key={s.group} className="grid gap-1 sm:grid-cols-[130px_1fr] sm:gap-4">
-                    <dt className="font-mono text-sm text-muted">{s.group}</dt>
-                    <dd>{s.items}</dd>
-                  </div>
-                ))}
-              </dl>
-              <h3 className="mt-12 text-lg font-semibold">{t.eduTitle}</h3>
-              <ul className="mt-4 grid gap-4">
-                {t.edu.map((e) => (
-                  <li key={e.place}>
-                    <p>{e.place}</p>
-                    <p className="text-sm text-muted">{e.what} · {e.years}</p>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-sm text-muted">{t.langs}</p>
-            </div>
-            <div>
-              <SectionHead id="github" title={t.ghTitle} intro={t.ghText} />
-              <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line">
-                {t.repos.map((r) => (
-                  <li key={r.name} className="bg-bg">
-                    <a href={r.href} className="repo block p-5">
-                      <span className="flex items-center gap-2 font-mono text-sm font-medium">
-                        HikeGrig/{r.name} <Arrow />
-                      </span>
-                      <span className="mt-1 block text-sm text-muted">{r.text}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <a className="link mt-5 inline-flex items-center gap-1 text-sm" href={GITHUB}>
-                github.com/HikeGrig <Arrow />
-              </a>
-            </div>
-          </div>
-        </section>
+          <section id="agents" aria-labelledby="agents-h" className="sect">
+            <Head id="agents" kicker={x.team.kicker} title={x.team.title} intro={x.team.intro} />
+            <Pipeline nodes={d.team.nodes} scenarios={d.team.scenarios} ui={{ ...d.ui, counter: "" }} name={x.team.title} />
+            <p className="my-6 text-muted text-pretty">{x.team.outro}</p>
+            <Code label={x.codeLabel} note={x.codeNote} files={[{ name: "bin/dispatch", code: CODE.dispatch, lang: "bash" }]} />
+            <a className="link mt-4 text-sm" href="https://github.com/HikeGrig/ai-dev-team">{x.team.repo} <Arrow /></a>
+          </section>
 
-        {/* Contact */}
-        <section className="border-t border-line py-16 md:py-24" aria-labelledby="contact">
-          <div className="wrap"><div className="max-w-3xl">
-            <h2 id="contact" className="text-3xl md:text-5xl font-semibold tracking-tight text-balance scroll-mt-24">{t.contactTitle}</h2>
-            <p className="mt-4 text-lg text-muted text-pretty">{t.contactText}</p>
-            <p className="mt-8">
-              <a className="font-mono text-lg md:text-2xl underline decoration-line underline-offset-8 hover:decoration-accent transition-colors duration-200 break-all" href={`mailto:${EMAIL}`}>
-                {EMAIL}
-              </a>
+          <section aria-labelledby="github-h" className="sect">
+            <Head id="github" title={t.ghTitle} intro={t.ghText} />
+            <ul className="grid gap-2">
+              {t.repos.map((r) => (
+                <li key={r.name}>
+                  <a href={r.href} className="job block">
+                    <span className="flex items-center gap-2 font-mono text-sm font-medium">HikeGrig/{r.name} <Arrow /></span>
+                    <span className="mt-1 block text-sm text-muted">{r.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="stack-h" className="sect">
+            <Head id="stack" title={t.stackTitle} />
+            <dl className="grid gap-4">
+              {t.stack.map((s) => (
+                <div key={s.group} className="grid gap-1 sm:grid-cols-[120px_1fr] sm:gap-4">
+                  <dt className="font-mono text-sm text-muted">{s.group}</dt>
+                  <dd className="text-sm">{s.items}</dd>
+                </div>
+              ))}
+            </dl>
+            <h3 className="mt-10 font-semibold">{t.eduTitle}</h3>
+            <ul className="mt-3 grid gap-3 text-sm">
+              {t.edu.map((e) => (
+                <li key={e.place}>
+                  <p>{e.place}</p>
+                  <p className="text-muted">{e.what} · {e.years}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-muted">{t.langs}</p>
+          </section>
+
+          <section id="contact" aria-labelledby="contact-h" className="sect">
+            <h2 id="contact-h" className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">{t.contactTitle}</h2>
+            <p className="mt-3 text-muted text-pretty">{t.contactText}</p>
+            <p className="mt-6">
+              <a className="break-all font-mono text-lg underline decoration-line underline-offset-8 transition-colors duration-200 hover:decoration-accent md:text-xl" href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </p>
-            <dl className="mt-8 grid gap-3 text-sm sm:grid-cols-3">
+            <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
               <div><dt className="text-muted">{t.phone}</dt><dd><a className="link" href={PHONE_HREF}>{PHONE}</a></dd></div>
               <div><dt className="text-muted">LinkedIn</dt><dd><a className="link" href={LINKEDIN} rel="me noopener">hayk-grigoryan</a></dd></div>
               <div><dt className="text-muted">GitHub</dt><dd><a className="link" href={GITHUB} rel="me noopener">HikeGrig</a></dd></div>
             </dl>
-            <a className="btn btn-ghost mt-10" href="/Hayk-Grigoryan-CV.pdf" download>{t.ctaCv}</a>
-          </div></div>
-        </section>
-      </main>
+          </section>
 
-      <footer className="border-t border-line py-8">
-        <div className="wrap flex flex-wrap justify-between gap-2 text-sm text-muted">
-          <p>© 2026 {locale === "en" ? "Hayk Grigoryan" : "Айк Григорян"}</p>
-          <p>{t.footer}</p>
-        </div>
-      </footer>
+          <footer className="border-t border-line pt-6 text-xs text-muted">
+            <p>© 2026 {name}. {t.footer}</p>
+          </footer>
+        </main>
+      </div>
     </>
   );
 }

@@ -142,7 +142,7 @@ const en: Dict = {
     {
       tag: "This site",
       title: "Portfolio on Next.js",
-      text: "One static page in English and Russian, with light and dark themes and no trackers.",
+      text: "One static page in English and Russian, with two interactive demos, build-time syntax highlighting, a ⌘K menu, with light and dark themes and no trackers.",
       did: "Next.js static export, TypeScript and Tailwind CSS, hosted on GitHub Pages. Fonts are self-hosted and the CSS is inlined, so the page needs no third-party requests.",
       stack: ["Next.js", "TypeScript", "Tailwind CSS", "GitHub Pages"],
       link: { href: "https://github.com/HikeGrig/hikegrig.github.io", label: "Source on GitHub" },
@@ -262,7 +262,7 @@ const ru: Dict = {
     {
       tag: "Этот сайт",
       title: "Портфолио на Next.js",
-      text: "Одна статическая страница на английском и русском, светлая и тёмная тема, без трекеров.",
+      text: "Одна статическая страница на английском и русском, два интерактивных демо, подсветка кода при сборке, меню ⌘K, светлая и тёмная тема, без трекеров.",
       did: "Статический экспорт Next.js, TypeScript и Tailwind CSS, хостинг на GitHub Pages. Шрифты лежат на самом сайте, CSS встроен в страницу, поэтому сторонних запросов нет.",
       stack: ["Next.js", "TypeScript", "Tailwind CSS", "GitHub Pages"],
       link: { href: "https://github.com/HikeGrig/hikegrig.github.io", label: "Код на GitHub" },

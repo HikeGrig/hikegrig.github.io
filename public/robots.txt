@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hikegrig.github.io/sitemap.xml

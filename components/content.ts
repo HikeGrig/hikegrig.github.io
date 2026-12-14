@@ -104,7 +104,7 @@ const en: Dict = {
       text: "Frontend and backend for itender.am: document generation, forms, uploads, parsing of tender sources, search filters. Also React + Laravel features for a chess education platform.",
       stack: "Nuxt · Vue · React · Laravel · PostgreSQL",
       proof: "itender.am is live with about 179,000 tenders and ~2M lots.",
-      links: [{ href: "https://itender.am/", label: "itender.am" }, { href: "https://chessmasterpro.com/", label: "chessmasterpro.com" }],
+      links: [{ href: "https://itender.am/", label: "itender.am" }],
     },
     profit: {
       company: "Profit Development",
@@ -223,7 +223,7 @@ const ru: Dict = {
       text: "Фронтенд и бэкенд itender.am: генерация документов, формы, загрузка файлов, парсинг источников тендеров, фильтры поиска. Плюс фичи на React + Laravel для платформы обучения шахматам.",
       stack: "Nuxt · Vue · React · Laravel · PostgreSQL",
       proof: "itender.am работает: около 179 000 тендеров и ~2 млн лотов.",
-      links: [{ href: "https://itender.am/", label: "itender.am" }, { href: "https://chessmasterpro.com/", label: "chessmasterpro.com" }],
+      links: [{ href: "https://itender.am/", label: "itender.am" }],
     },
     profit: {
       company: "Profit Development",

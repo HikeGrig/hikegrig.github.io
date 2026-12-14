@@ -106,7 +106,7 @@ body {
   .sidenav:hover, .sidenav[aria-current] { color: var(--fg); }
   .sidenav:hover .sidenav-line, .sidenav[aria-current] .sidenav-line { width: 4rem; }
 
-  .pulse { flex-shrink: 0; width: 8px; height: 8px; border-radius: 9999px; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); animation: pulse 2.4s ease-out infinite; }
+  .pulse { flex-shrink: 0; width: 8px; height: 8px; border-radius: 9999px; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);  }
   @keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
   @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 
@@ -167,7 +167,7 @@ body {
   .proofcard { display: block; padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; transition: border-color .2s, background-color .2s; }
   .proofcard:hover { border-color: var(--accent); background: var(--surface); }
 
-  .case { display: grid; gap: .9rem; margin-bottom: 1.5rem; padding: 1.1rem 1.2rem; border-left: 2px solid var(--accent); background: var(--surface); border-radius: 0 .6rem .6rem 0; font-size: .92rem; }
+  .case { display: grid; gap: .9rem; margin-bottom: 1.5rem; padding: 1.1rem 1.2rem; background: var(--surface); border-radius: .6rem; font-size: .95rem; }
   .case dt { font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
   .case dd { margin-top: .15rem; text-wrap: pretty; }
 

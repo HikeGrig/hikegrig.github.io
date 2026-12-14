@@ -4,10 +4,16 @@ import CommandPalette, { type Cmd } from "./CommandPalette";
 import CopyEmail from "./CopyEmail";
 import MobileCta from "./MobileCta";
 import Pipeline from "./Pipeline";
+import LotTable from "./lots/LotTable";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import ThemeToggle from "./ThemeToggle";
 import { DICT, EMAIL, GITHUB, JOBS, LINKEDIN, PHONE, PHONE_HREF, SCALE, type Locale } from "./content";
 import { CODE, demos } from "./demos";
 import { EXTRA, type Case } from "./extra";
+
+// The frontend demo shows its own source, read at build time.
+const src = (f: string) => readFileSync(join(process.cwd(), "components/lots", f), "utf8").trimEnd();
 
 const pct = (v: number) => `${(((v - SCALE.from) / (SCALE.to - SCALE.from)) * 100).toFixed(2)}%`;
 const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
@@ -53,9 +59,9 @@ export default function Page({ locale }: { locale: Locale }) {
   const other = locale === "en" ? { href: "/ru/", label: "RU", name: "Русский" } : { href: "/", label: "EN", name: "English" };
 
   const cmds: Cmd[] = [
-    ...(["about", "payments", "work", "scale", "agents", "contact"] as const).map((id, i) => ({
+    ...(["about", "payments", "work", "scale", "frontend", "agents", "contact"] as const).map((id, i) => ({
       id,
-      label: x.cmd[(["about", "pay", "work", "scale", "team", "contact"] as const)[i]],
+      label: x.cmd[(["about", "pay", "work", "scale", "front", "team", "contact"] as const)[i]],
       group: x.groups.go,
       href: `#${id}`,
     })),
@@ -247,6 +253,26 @@ export default function Page({ locale }: { locale: Locale }) {
             </ol>
             <Code label={x.codeLabel} note={x.codeNote} files={[{ name: "LotListQuery.php", code: CODE.cursor, lang: "php" }]} />
             <p className="mt-4 font-mono text-xs text-muted">Nuxt · Vue · Laravel · PostgreSQL · REST API</p>
+          </section>
+
+          <section id="frontend" aria-labelledby="frontend-h" className="sect">
+            <Head id="frontend" kicker={x.front.kicker} title={x.front.title} intro={x.front.intro} />
+            <LotTable ui={x.front.ui} locale={locale} />
+            <ol className="my-6 grid gap-2 text-sm">
+              {x.front.points.map((p, i) => (
+                <li key={p} className="flex gap-3">
+                  <span className="font-mono text-xs text-accent pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mb-6 text-muted text-pretty">{x.front.outro}</p>
+            <Code
+              label={x.codeLabel}
+              note={x.front.codeNote}
+              files={["useVirtualRows.ts", "data.ts", "LotTable.tsx"].map((f) => ({ name: f, code: src(f), lang: f.endsWith("x") ? "tsx" : "ts" }))}
+            />
+            <a className="link mt-4 text-sm" href="https://github.com/HikeGrig/hikegrig.github.io/tree/main/components/lots">{x.front.repo} <Arrow /></a>
           </section>
 
           <section id="agents" aria-labelledby="agents-h" className="sect">

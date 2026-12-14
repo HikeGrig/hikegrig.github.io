@@ -1,4 +1,5 @@
 import type { Locale } from "./content";
+import type { LotUi } from "./lots/LotTable";
 
 export type Case = { problem: string; did: string; result: string };
 
@@ -17,10 +18,11 @@ type Extra = {
   pay: { kicker: string; title: string; intro: string; outro: string; case: Case };
   team: { kicker: string; title: string; intro: string; outro: string; repo: string; case: Case };
   scale: { kicker: string; title: string; intro: string; points: string[]; case: Case };
+  front: { kicker: string; title: string; intro: string; points: string[]; outro: string; codeNote: string; repo: string; ui: LotUi };
   codeLabel: string;
   codeNote: string;
   palette: { open: string; placeholder: string; empty: string; copied: string; title: string };
-  cmd: Record<"about" | "pay" | "work" | "scale" | "team" | "contact" | "email" | "cv" | "theme" | "lang" | "github" | "linkedin", string>;
+  cmd: Record<"about" | "pay" | "work" | "scale" | "front" | "team" | "contact" | "email" | "cv" | "theme" | "lang" | "github" | "linkedin", string>;
   groups: { go: string; act: string; links: string };
 };
 
@@ -31,6 +33,7 @@ const en: Extra = {
     { id: "payments", label: "Payments demo" },
     { id: "work", label: "Experience" },
     { id: "scale", label: "Millions of rows" },
+    { id: "frontend", label: "Frontend demo" },
     { id: "agents", label: "AI agent team" },
     { id: "contact", label: "Contact" },
   ],
@@ -71,7 +74,7 @@ const en: Extra = {
     },
   },
   team: {
-    kicker: "Demo 02 · AI agents",
+    kicker: "Demo 03 · AI agents",
     title: "A dev team of Claude Code agents I run",
     intro: "On my own server I run a small team of AI agents: an orchestrator, a web agent, QA, research. They write and test code all day. They can't ship anything on their own. A deploy waits for a QA pass and for my tap in Telegram.",
     outro: "It's plain Bash and Python around Claude Code: task files, tmux windows, an approval queue with a whitelist of action types, and a script that reads the agents' logs and lists repeated mistakes.",
@@ -98,11 +101,37 @@ const en: Extra = {
       result: "The platform is live at itender.am and works on that volume today.",
     },
   },
+  front: {
+    kicker: "Demo 02 · frontend",
+    title: "100,000 rows that scroll like 20",
+    intro: "The same kind of list I built for iTender, on the front end: search, filter and sort 100,000 lots right in your browser. Only the rows on screen exist in the page, so it stays smooth on a cheap phone. Press / to search.",
+    points: [
+      "Virtual list: about 20 rows in the DOM, whatever the data size",
+      "useDeferredValue keeps typing instant while the filter catches up",
+      "One pass to filter, sort on indexes, no copies of 100k objects",
+      "Real table semantics for screen readers: aria-rowcount, aria-rowindex, aria-sort",
+    ],
+    outro: "In production the filtering happens on the server with the indexes from the section above. In the browser it is the same idea: do less work, and only for what the user can see.",
+    repo: "Source on GitHub: components/lots",
+    codeNote: "This is the real source of the demo above, not a cleaned-up copy. The data is generated, not iTender's.",
+    ui: {
+      search: "Search lots",
+      placeholder: "Try: laptops yerevan",
+      cats: { all: "All", goods: "Goods", works: "Works", services: "Services" },
+      cols: { lot: "Lot", cat: "Type", price: "Price, AMD", due: "Due" },
+      sortBy: "Sort by",
+      stats: "{shown} of {total} lots · filtered and sorted in {ms} ms · {dom} rows in the DOM",
+      empty: "No lots match. Try fewer words.",
+      loading: "Generating 100,000 lots…",
+      table: "Tender lots, generated data",
+      hint: "Lot list, scroll with arrow keys",
+    },
+  },
   codeLabel: "Code files",
   codeNote: "Simplified to show the pattern. Written for this page, not company code.",
   palette: { open: "Quick menu", placeholder: "Type a command or a section…", empty: "Nothing found", copied: "Email copied", title: "Command menu" },
   cmd: {
-    about: "About", pay: "Payments demo", work: "Experience", scale: "Millions of rows", team: "AI agent team", contact: "Contact",
+    about: "About", pay: "Payments demo", work: "Experience", scale: "Millions of rows", front: "Frontend demo", team: "AI agent team", contact: "Contact",
     email: "Copy email", cv: "Download CV (PDF)", theme: "Switch light / dark", lang: "Русская версия", github: "GitHub", linkedin: "LinkedIn",
   },
   groups: { go: "Go to", act: "Action", links: "Link" },
@@ -115,6 +144,7 @@ const ru: Extra = {
     { id: "payments", label: "Демо: платежи" },
     { id: "work", label: "Опыт" },
     { id: "scale", label: "Миллионы строк" },
+    { id: "frontend", label: "Демо: фронтенд" },
     { id: "agents", label: "Команда AI-агентов" },
     { id: "contact", label: "Контакты" },
   ],
@@ -155,7 +185,7 @@ const ru: Extra = {
     },
   },
   team: {
-    kicker: "Демо 02 · AI-агенты",
+    kicker: "Демо 03 · AI-агенты",
     title: "Команда разработки из агентов Claude Code",
     intro: "На своём сервере я веду небольшую команду AI-агентов: оркестратор, web-агент, QA, ресёрч. Они пишут и тестируют код весь день, но ничего не выпускают сами. Деплой ждёт прохождения QA и моего нажатия в Telegram.",
     outro: "Это обычный Bash и Python вокруг Claude Code: файлы задач, окна tmux, очередь одобрений с белым списком действий и скрипт, который читает логи агентов и находит повторяющиеся ошибки.",
@@ -182,11 +212,37 @@ const ru: Extra = {
       result: "Платформа работает на itender.am и сегодня держит этот объём.",
     },
   },
+  front: {
+    kicker: "Демо 02 · фронтенд",
+    title: "100 000 строк, которые листаются как 20",
+    intro: "Такой же список, как я делал для iTender, только на фронтенде: поиск, фильтр и сортировка 100 000 лотов прямо в браузере. В странице есть только видимые строки, поэтому всё плавно даже на дешёвом телефоне. Нажмите / для поиска.",
+    points: [
+      "Виртуальный список: около 20 строк в DOM при любом объёме данных",
+      "useDeferredValue: ввод не тормозит, фильтр догоняет",
+      "Фильтр за один проход, сортировка по индексам, без копий 100k объектов",
+      "Настоящая семантика таблицы для скринридеров: aria-rowcount, aria-rowindex, aria-sort",
+    ],
+    outro: "В продакшене фильтрует сервер, с индексами из раздела выше. В браузере идея та же: делать меньше работы и только для того, что видит пользователь.",
+    repo: "Код на GitHub: components/lots",
+    codeNote: "Это настоящий код демо выше, а не причёсанная копия. Данные сгенерированы, это не данные iTender.",
+    ui: {
+      search: "Поиск по лотам",
+      placeholder: "Например: ноутбуков ереван",
+      cats: { all: "Все", goods: "Товары", works: "Работы", services: "Услуги" },
+      cols: { lot: "Лот", cat: "Тип", price: "Цена, AMD", due: "Срок" },
+      sortBy: "Сортировать",
+      stats: "{shown} из {total} лотов · фильтр и сортировка за {ms} мс · {dom} строк в DOM",
+      empty: "Ничего не нашлось. Попробуйте меньше слов.",
+      loading: "Генерирую 100 000 лотов…",
+      table: "Лоты тендеров, сгенерированные данные",
+      hint: "Список лотов, листайте стрелками",
+    },
+  },
   codeLabel: "Файлы с кодом",
   codeNote: "Упрощено, чтобы показать подход. Написано для этой страницы, это не код компаний.",
   palette: { open: "Быстрое меню", placeholder: "Команда или раздел…", empty: "Ничего не найдено", copied: "Почта скопирована", title: "Меню команд" },
   cmd: {
-    about: "Обо мне", pay: "Демо: платежи", work: "Опыт", scale: "Миллионы строк", team: "Команда AI-агентов", contact: "Контакты",
+    about: "Обо мне", pay: "Демо: платежи", work: "Опыт", scale: "Миллионы строк", front: "Демо: фронтенд", team: "Команда AI-агентов", contact: "Контакты",
     email: "Скопировать почту", cv: "Скачать резюме (PDF)", theme: "Светлая / тёмная тема", lang: "English version", github: "GitHub", linkedin: "LinkedIn",
   },
   groups: { go: "Раздел", act: "Действие", links: "Ссылка" },

@@ -252,7 +252,7 @@ export default function Page({ locale }: { locale: Locale }) {
             <h2 id="contact-h" className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">{t.contactTitle}</h2>
             <p className="mt-3 text-muted text-pretty">{t.contactText}</p>
             <p className="mt-6">
-              <a className="break-all font-mono text-lg underline decoration-line underline-offset-8 transition-colors duration-200 hover:decoration-accent md:text-xl" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <a className="inline-flex min-h-11 items-center break-all font-mono text-lg underline decoration-line underline-offset-8 transition-colors duration-200 hover:decoration-accent md:text-xl" href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </p>
             <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
               <div><dt className="text-muted">{t.phone}</dt><dd><a className="link" href={PHONE_HREF}>{PHONE}</a></dd></div>

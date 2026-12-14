@@ -87,7 +87,7 @@ body {
   }
   .iconbtn:hover { color: var(--fg); background: var(--surface); }
 
-  .link { display: inline-flex; align-items: center; gap: .25rem; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: text-decoration-color .2s; padding-block: .25rem; }
+  .link { display: inline-flex; align-items: center; gap: .25rem; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: text-decoration-color .2s; padding-block: .25rem; min-height: 44px; }
   .link:hover { text-decoration-color: var(--accent); }
   .navlink { transition: color .2s; padding-block: .75rem; }
   .navlink:hover { color: var(--fg); }

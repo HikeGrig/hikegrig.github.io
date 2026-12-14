@@ -2,8 +2,8 @@ export type Locale = "en" | "ru";
 
 export const SITE = "https://hikegrig.github.io";
 export const EMAIL = "hike.grigoryan@gmail.com";
-export const PHONE = "+374 96 336628";
-export const PHONE_HREF = "tel:+37496336628";
+export const PHONE = "+374 94 036628";
+export const PHONE_HREF = "tel:+37494036628";
 export const LINKEDIN = "https://www.linkedin.com/in/hayk-grigoryan-5b64aa3a5";
 export const GITHUB = "https://github.com/HikeGrig";
 

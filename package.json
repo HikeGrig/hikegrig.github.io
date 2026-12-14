@@ -4,8 +4,9 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts-404.mjs",
-    "start": "npx serve out"
+    "build": "next build && node scripts/404.mjs",
+    "start": "npx serve out",
+    "deploy": "npm run build && sh scripts/deploy.sh"
   },
   "dependencies": {
     "next": "^15.5.29",

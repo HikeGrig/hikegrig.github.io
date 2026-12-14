@@ -9,7 +9,7 @@ One static page, built with the stack I use at work:
 - Two root layouts, one per language, so each page gets its own `<html lang>`, title and canonical URL
 - Fonts self-hosted through `next/font` (Onest + JetBrains Mono, Latin and Cyrillic)
 - No cookies, no analytics, no trackers
-- GitHub Actions builds `out/` and deploys it to GitHub Pages on every push to `main`
+- `npm run deploy` builds `out/` and pushes it to the `gh-pages` branch, which GitHub Pages serves (a GitHub Actions workflow is included too, run by hand)
 
 ## Run it
 
@@ -17,6 +17,7 @@ One static page, built with the stack I use at work:
 npm ci
 npm run dev     # http://localhost:3000
 npm run build   # static site in out/
+npm run deploy  # build + publish to the gh-pages branch
 ```
 
 Text for both languages lives in `components/content.ts`; the page itself is `components/Page.tsx`.

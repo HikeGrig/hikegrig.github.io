@@ -13,7 +13,7 @@ export default function Pipeline({ nodes, scenarios, ui, name }: { nodes: PNode[
   const [sid, setSid] = useState(scenarios[0].id);
   const [step, setStep] = useState(-1);
   const [running, setRunning] = useState(false);
-  const logRef = useRef<HTMLOListElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
   const sc = scenarios.find((s) => s.id === sid)!;
   const shown = step < 0 ? [] : sc.events.slice(0, step + 1);
 
@@ -90,13 +90,14 @@ export default function Pipeline({ nodes, scenarios, ui, name }: { nodes: PNode[
         </button>
       </div>
 
-      <ol
+      <div
         ref={logRef}
         role="log"
         aria-live="polite"
         aria-label={ui.log}
         className="mt-3 h-44 overflow-y-auto rounded-lg border border-line bg-bg p-3 font-mono text-xs leading-relaxed"
       >
+        <ol>
         {shown.length === 0 && <li className="text-muted">{ui.idle}</li>}
         {shown.map((e, i) => (
           <li key={i} className="logline" data-tone={e.tone}>
@@ -104,7 +105,8 @@ export default function Pipeline({ nodes, scenarios, ui, name }: { nodes: PNode[
             {e.text}
           </li>
         ))}
-      </ol>
+        </ol>
+      </div>
     </div>
   );
 }

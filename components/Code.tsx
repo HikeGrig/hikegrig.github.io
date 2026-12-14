@@ -5,7 +5,7 @@ import CodeTabs from "./CodeTabs";
 async function render(code: string, lang: string) {
   return codeToHtml(code, {
     lang,
-    themes: { light: "github-light", dark: "github-dark-dimmed" },
+    themes: { light: "github-light-high-contrast", dark: "github-dark-dimmed" },
     defaultColor: false,
   });
 }

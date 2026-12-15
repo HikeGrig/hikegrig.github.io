@@ -287,11 +287,14 @@ export default function Page({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* ---------- 9. Contact: one field and a face ---------- */}
+        {/* ---------- 9. Contact: one field, a small avatar ---------- */}
         <section id="contact" aria-labelledby="contact-h" className="sect frame pb-[var(--gap)]">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
-            <div className="grid content-start gap-8">
-              <h2 id="contact-h" className="t-head max-w-[20ch]" {...R(0)}>{v.contact.title}</h2>
+          <div className="grid gap-12">
+            <div className="grid max-w-[48rem] content-start gap-8">
+              <div className="flex items-center gap-4" {...R(0)}>
+                <img src="/hayk-portrait.webp" width={56} height={56} alt={v.contact.portraitAlt} loading="lazy" decoding="async" className="size-14 shrink-0 object-cover object-[50%_20%]" />
+                <h2 id="contact-h" className="t-head max-w-[20ch]">{v.contact.title}</h2>
+              </div>
               <p className="t-lead max-w-[40ch] text-pretty" {...R(1)}>{v.contact.text}</p>
               <div {...R(2)}><HireForm t={v.contact} /></div>
               <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2" {...R(3)}>
@@ -301,9 +304,6 @@ export default function Page({ locale }: { locale: Locale }) {
                 <div><dt className="t-small text-muted">LinkedIn</dt><dd><a className="tl font-medium" href={LINKEDIN} {...ext(LINKEDIN, "me")}>hayk-grigoryan</a></dd></div>
                 <div><dt className="t-small text-muted">GitHub</dt><dd><a className="tl font-medium" href={GITHUB} {...ext(GITHUB, "me")}>HikeGrig</a></dd></div>
               </dl>
-            </div>
-            <div {...R(2)}>
-              <img src="/hayk-portrait.webp" width={600} height={750} alt={v.contact.portraitAlt} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[34rem] object-cover lg:ml-auto" />
             </div>
           </div>
         </section>

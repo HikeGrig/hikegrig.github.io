@@ -39,7 +39,6 @@ export function personLd(locale: Locale) {
     name: locale === "en" ? "Hayk Grigoryan" : "Айк Григорян",
     jobTitle: DICT[locale].role,
     url: locale === "en" ? `${SITE}/` : `${SITE}/ru/`,
-    image: `${SITE}/hayk.jpg`,
     email: "mailto:hike.grigoryan@gmail.com",
     address: { "@type": "PostalAddress", addressLocality: "Yerevan", addressCountry: "AM" },
     sameAs: ["https://github.com/HikeGrig", "https://www.linkedin.com/in/hayk-grigoryan-5b64aa3a5"],

@@ -24,8 +24,6 @@ const TEAM_SRC = "https://github.com/HikeGrig/ai-dev-team";
 // The frontend demo shows its own source, read at build time.
 const src = (f: string) => readFileSync(join(process.cwd(), "components/lots", f), "utf8").trimEnd();
 
-// Parts of a section rise in one after another as it enters (see riseScript in Shell).
-const R = (i: number) => ({ "data-rise": "", style: { "--i": i } as React.CSSProperties });
 
 function Arrow() {
   return (
@@ -63,6 +61,7 @@ export default function Page({ locale }: { locale: Locale }) {
   return (
     <>
       <a href="#main" className="skip">{t.skip}</a>
+      <div className="stage">
       <Plate pics={w.plate} />
 
       {/* ---------- Hero: a plum-black band, the column's top edge at ~30% of the screen ---------- */}
@@ -97,12 +96,12 @@ export default function Page({ locale }: { locale: Locale }) {
       <main id="main" className="paper">
         {/* ---------- Experience: two-line blocks, every second one on a tone ---------- */}
         <section id="work" data-plate="work" aria-labelledby="work-h" className="sect col">
-          <h2 id="work-h" className="t-head" {...R(0)}>{v.exp.title}</h2>
+          <h2 id="work-h" className="t-head">{v.exp.title}</h2>
           <ol className="mt-8">
             {JOBS.map((j, n) => {
               const job = t.jobs[j.key];
               return (
-                <li key={j.key} className="xp" {...R(n + 1)}>
+                <li key={j.key} className="xp">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6">
                     <h3 className="font-semibold">{job.company}</h3>
                     <p className="t-small text-muted tabular-nums">{job.dates}</p>
@@ -118,23 +117,23 @@ export default function Page({ locale }: { locale: Locale }) {
               );
             })}
           </ol>
-          <p className="t-small mt-6 text-muted" {...R(5)}>{v.exp.studio}</p>
+          <p className="t-small mt-6 text-muted">{v.exp.studio}</p>
         </section>
 
         {/* ---------- Payments: one row, three states, then the whole flow ---------- */}
         <section id="payments" data-plate="payments" aria-labelledby="payments-h" className="sect col">
-          <h2 id="payments-h" className="t-head" {...R(0)}>{v.pay.title}</h2>
-          <div className="mt-6 grid gap-4" {...R(1)}>
+          <h2 id="payments-h" className="t-head">{v.pay.title}</h2>
+          <div className="mt-6 grid gap-4">
             <p className="text-pretty">{x.pay.case.problem}</p>
             <p className="text-pretty">{x.pay.case.did}</p>
           </div>
-          <div className="mt-14" {...R(2)}><PayStates t={w.pay} /></div>
-          <p className="mt-16 text-pretty" {...R(0)}>{x.pay.intro}</p>
-          <div className="mt-6" {...R(1)}>
+          <div className="mt-14"><PayStates t={w.pay} /></div>
+          <p className="mt-16 text-pretty">{x.pay.intro}</p>
+          <div className="mt-6">
             <Pipeline nodes={d.pay.nodes} scenarios={d.pay.scenarios} ui={d.ui} name={v.pay.title} />
           </div>
-          <p className="mt-8 text-pretty" {...R(0)}><strong className="font-semibold">{v.pay.resultLabel}. </strong>{x.pay.case.result} {x.pay.outro}</p>
-          <div className="mt-6" {...R(1)}>
+          <p className="mt-8 text-pretty"><strong className="font-semibold">{v.pay.resultLabel}. </strong>{x.pay.case.result} {x.pay.outro}</p>
+          <div className="mt-6">
             <Code label={x.codeLabel} note={x.codeNote} files={[
               { name: "PaymentController.php", code: CODE.idempotency, lang: "php" },
               { name: "ChargePayment.php", code: CODE.job, lang: "php" },
@@ -145,9 +144,9 @@ export default function Page({ locale }: { locale: Locale }) {
 
         {/* ---------- iTender: what the database reads, two ways ---------- */}
         <section id="scale" data-plate="scale" aria-labelledby="scale-h" className="sect col">
-          <h2 id="scale-h" className="t-head" {...R(0)}>{v.scale.title}</h2>
-          <p className="mt-6 text-pretty" {...R(1)}>{x.scale.intro}</p>
-          <div data-ui className="mt-8" {...R(2)}>
+          <h2 id="scale-h" className="t-head">{v.scale.title}</h2>
+          <p className="mt-6 text-pretty">{x.scale.intro}</p>
+          <div data-ui className="mt-8">
             <table className="reads">
               <caption className="t-small pb-3 text-left text-muted text-pretty">{w.scale.note}</caption>
               <thead><tr><th scope="col">SQL</th><th scope="col" className="text-right">{w.scale.reads}</th></tr></thead>
@@ -156,71 +155,72 @@ export default function Page({ locale }: { locale: Locale }) {
               </tbody>
             </table>
           </div>
-          <ul className="points mt-8" {...R(3)}>{x.scale.points.map((p) => <li key={p}>{p}</li>)}</ul>
-          <p className="mt-6 text-pretty" {...R(0)}><strong className="font-semibold">{v.pay.resultLabel}. </strong>{x.scale.case.result}</p>
-          <div className="mt-6" {...R(1)}><Code label={x.codeLabel} note={x.codeNote} files={[{ name: "LotListQuery.php", code: CODE.cursor, lang: "php" }]} /></div>
+          <ul className="points mt-8">{x.scale.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          <p className="mt-6 text-pretty"><strong className="font-semibold">{v.pay.resultLabel}. </strong>{x.scale.case.result}</p>
+          <div className="mt-6"><Code label={x.codeLabel} note={x.codeNote} files={[{ name: "LotListQuery.php", code: CODE.cursor, lang: "php" }]} /></div>
         </section>
 
         {/* ---------- Frontend: the 100k-row table ---------- */}
         <section id="frontend" data-plate="frontend" aria-labelledby="frontend-h" className="sect col">
-          <h2 id="frontend-h" className="t-head" {...R(0)}>{v.front.title}</h2>
-          <p className="mt-6 text-pretty" {...R(1)}>{x.front.intro}</p>
-          <div className="mt-8" {...R(2)}>
+          <h2 id="frontend-h" className="t-head">{v.front.title}</h2>
+          <p className="mt-6 text-pretty">{x.front.intro}</p>
+          <div className="mt-8">
             <LotTable ui={x.front.ui} locale={locale} examples={v.front.examples} tryLabel={v.front.tryLabel} />
           </div>
-          <ul className="points mt-10" {...R(0)}>{x.front.points.map((p) => <li key={p}>{p}</li>)}</ul>
-          <p className="mt-6 text-pretty" {...R(1)}>{x.front.outro}</p>
-          <a className="tl mt-2 font-medium" href={LOTS_SRC} {...ext(LOTS_SRC)} {...R(2)}>{x.front.repo}<Arrow /></a>
-          <div className="mt-6" {...R(3)}>
+          <ul className="points mt-10">{x.front.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          <p className="mt-6 text-pretty">{x.front.outro}</p>
+          <a className="tl mt-2 font-medium" href={LOTS_SRC} {...ext(LOTS_SRC)}>{x.front.repo}<Arrow /></a>
+          <div className="mt-6">
             <Code label={x.codeLabel} note={x.front.codeNote} files={["useVirtualRows.ts", "data.ts", "LotTable.tsx"].map((f) => ({ name: f, code: src(f), lang: f.endsWith("x") ? "tsx" : "ts" }))} />
           </div>
         </section>
 
         {/* ---------- AI agents ---------- */}
         <section id="agents" data-plate="agents" aria-labelledby="agents-h" className="sect col">
-          <h2 id="agents-h" className="t-head" {...R(0)}>{v.team.title}</h2>
-          <p className="t-lead mt-6 text-pretty" {...R(1)}>{v.team.statement}</p>
-          <p className="mt-4 text-pretty" {...R(2)}>{x.team.case.did}</p>
-          <div className="mt-8" {...R(3)}>
+          <h2 id="agents-h" className="t-head">{v.team.title}</h2>
+          <p className="t-lead mt-6 text-pretty">{v.team.statement}</p>
+          <p className="mt-4 text-pretty">{x.team.case.did}</p>
+          <div className="mt-8">
             <Pipeline nodes={d.team.nodes} scenarios={d.team.scenarios} ui={{ ...d.ui, counter: "" }} name={v.team.title} />
           </div>
-          <p className="mt-8 text-pretty" {...R(0)}>{x.team.outro}</p>
-          <p className="mt-4 text-pretty" {...R(1)}><strong className="font-semibold">{v.pay.resultLabel}. </strong>{x.team.case.result}</p>
+          <p className="mt-8 text-pretty">{x.team.outro}</p>
+          <p className="mt-4 text-pretty"><strong className="font-semibold">{v.pay.resultLabel}. </strong>{x.team.case.result}</p>
           <a className="tl mt-2 font-medium" href={TEAM_SRC} {...ext(TEAM_SRC)}>{x.team.repo}<Arrow /></a>
-          <div className="mt-6" {...R(2)}><Code label={x.codeLabel} note={x.codeNote} files={[{ name: "bin/dispatch", code: CODE.dispatch, lang: "bash" }]} /></div>
+          <div className="mt-6"><Code label={x.codeLabel} note={x.codeNote} files={[{ name: "bin/dispatch", code: CODE.dispatch, lang: "bash" }]} /></div>
         </section>
 
         {/* ---------- Things you can open: a quiet ledger ---------- */}
         <section id="projects" aria-labelledby="projects-h" className="sect col">
-          <h2 id="projects-h" className="t-head" {...R(0)}>{v.ledger.title}</h2>
-          <div className="mt-6" {...R(1)}><Ledger items={v.ledger.items} /></div>
+          <h2 id="projects-h" className="t-head">{v.ledger.title}</h2>
+          <div className="mt-6"><Ledger items={v.ledger.items} /></div>
         </section>
 
         {/* ---------- About: a short letter ---------- */}
         <section id="about" data-plate="about" aria-labelledby="about-h" className="sect col">
-          <h2 id="about-h" className="t-head" {...R(0)}>{w.letter.title}</h2>
-          <img src="/hayk-portrait.webp" alt="" width={600} height={750} loading="lazy" decoding="async" className="mt-8 size-11 rounded-full object-cover object-top" {...R(1)} />
-          <div className="mt-7 grid gap-5" {...R(2)}>{w.letter.body.map((b) => <p key={b} className="text-pretty">{b}</p>)}</div>
-          <p className="t-lead mt-8 font-medium" {...R(3)}>{v.name[0]}</p>
+          <h2 id="about-h" className="t-head">{w.letter.title}</h2>
+          <img src="/hayk-portrait.webp" alt="" width={600} height={750} loading="lazy" decoding="async" className="mt-8 size-11 rounded-full object-cover object-top" />
+          <div className="mt-7 grid gap-5">{w.letter.body.map((b) => <p key={b} className="text-pretty">{b}</p>)}</div>
+          <p className="t-lead mt-8 font-medium">{v.name[0]}</p>
           <p className="t-small text-muted">{w.letter.role}</p>
         </section>
 
         {/* ---------- Stack, languages, education ---------- */}
         <section id="stack" aria-labelledby="stack-h" className="sect col pb-[var(--gap)]">
-          <h2 id="stack-h" className="t-head" {...R(0)}>{v.rows.title}</h2>
-          <dl className="rows mt-8" {...R(1)}>
+          <h2 id="stack-h" className="t-head">{v.rows.title}</h2>
+          <dl className="rows mt-8">
             {t.stack.map((s) => <div key={s.group}><dt className="font-medium">{s.group}</dt><dd className="text-pretty">{s.items}</dd></div>)}
           </dl>
-          <h3 className="t-lead mt-12 font-medium" {...R(2)}>{v.rows.langTitle}</h3>
-          <dl className="rows mt-4" {...R(3)}>
+          <h3 className="t-lead mt-12 font-medium">{v.rows.langTitle}</h3>
+          <dl className="rows mt-4">
             {v.rows.langs.map((l) => <div key={l.k}><dt className="font-medium">{l.k}</dt><dd>{l.v}</dd></div>)}
           </dl>
-          <h3 className="t-lead mt-12 font-medium" {...R(4)}>{v.rows.eduTitle}</h3>
-          <dl className="rows mt-4" {...R(5)}>
+          <h3 className="t-lead mt-12 font-medium">{v.rows.eduTitle}</h3>
+          <dl className="rows mt-4">
             {t.edu.map((e) => <div key={e.place}><dt className="font-medium">{e.place}</dt><dd>{e.what} · <span className="text-muted">{e.years}</span></dd></div>)}
           </dl>
         </section>
       </main>
+      </div>
 
       {/* ---------- Contact and footer: the closing plum-black band ---------- */}
       <section id="contact" data-plate="none" aria-labelledby="contact-h" className="band">
@@ -231,7 +231,7 @@ export default function Page({ locale }: { locale: Locale }) {
             <img src="/hayk-portrait.webp" alt={w.letter.portraitAlt} width={600} height={750} loading="lazy" decoding="async" className="contact-pic" />
             <div className="grid content-start gap-1">
               <p className="t-lead font-medium">{w.contact.question}</p>
-              <CopyEmail label={x.copy.label} done={x.copy.done} />
+              <CopyEmail label={x.copy.label} done={x.copy.done} className="max-sm:text-[15px]" />
               <a className="tl font-medium" href={LINKEDIN} {...ext(LINKEDIN, "me")}>{w.contact.linkedin}</a>
               <a className="tl font-medium" href={GITHUB} {...ext(GITHUB, "me")}>{w.contact.github}</a>
             </div>

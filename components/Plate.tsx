@@ -34,7 +34,8 @@ export default function Plate({ pics }: { pics: Record<string, Pic> }) {
   const all = [...new Map([...Object.values(pics), ...(over ? [over] : [])].map((p) => [p.img, p])).values()];
 
   return (
-    <figure className="plate" aria-hidden="true" data-off={cur ? undefined : ""}>
+    <div className="plate-rail" aria-hidden="true">
+    <figure className="plate" data-off={cur ? undefined : ""}>
       <div className="plate-frame">
         {all.map((p, i) => (
           <img key={p.img} src={p.img} alt="" width={960} height={720} decoding="async" loading={i === 0 ? "eager" : "lazy"} data-on={cur?.img === p.img ? "" : undefined} />
@@ -42,5 +43,6 @@ export default function Plate({ pics }: { pics: Record<string, Pic> }) {
       </div>
       <figcaption>{cur?.cap}</figcaption>
     </figure>
+    </div>
   );
 }

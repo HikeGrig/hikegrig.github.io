@@ -116,11 +116,13 @@ export default function LotTable({ ui, locale, examples = [], tryLabel = "" }: {
         {examples.map((e) => (
           <button key={e} type="button" className="chip" onClick={() => typeIn(e)}>{e}</button>
         ))}
-        <span className="hidden text-[15px] text-muted sm:inline sm:ml-auto">{ui.cols.cat}:</span>
-        <div role="group" aria-label={ui.cols.cat} className="flex flex-wrap gap-2 max-sm:w-full">
-          {(["all", "goods", "works", "services"] as const).map((c) => (
-            <button key={c} type="button" className="chip" aria-pressed={cat === c} onClick={() => setCat(c)}>{ui.cats[c]}</button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2 max-sm:w-full sm:ml-auto">
+          <span className="hidden text-[15px] text-muted sm:inline">{ui.cols.cat}:</span>
+          <div role="group" aria-label={ui.cols.cat} className="flex flex-wrap gap-2">
+            {(["all", "goods", "works", "services"] as const).map((c) => (
+              <button key={c} type="button" className="chip" aria-pressed={cat === c} onClick={() => setCat(c)}>{ui.cats[c]}</button>
+            ))}
+          </div>
         </div>
       </div>
 

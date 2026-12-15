@@ -3,6 +3,7 @@ import type { Locale } from "./content";
 // Copy that only the v4 layout uses. Older copy stays in content.ts / extra.ts.
 type V4 = {
   name: [string, string];
+  stack: string;
   sentence: string;
   links: { work: string; demos: string; contact: string };
   exp: { title: string; cols: [string, string, string, string]; studio: string };
@@ -17,9 +18,10 @@ type V4 = {
 };
 
 const en: V4 = {
-  name: ["Hayk Grigoryan", "Laravel + React"],
+  name: ["Hayk Grigoryan", "Full-stack developer"],
+  stack: "PHP/Laravel · React/Next.js · Vue/Nuxt · TypeScript",
   sentence:
-    "Full-stack developer in Yerevan. Six years of Laravel backends with React or Vue on top, mostly payments and large data. Open to remote roles.",
+    "Based in Yerevan, six years in. Backends on Laravel with React or Vue on top, mostly payments and large data. Open to remote roles.",
   links: { work: "Work", demos: "Demos", contact: "Contact" },
   exp: {
     title: "Six years, four teams",
@@ -64,10 +66,10 @@ const en: V4 = {
     eduTitle: "Education",
   },
   contact: {
-    title: "Hiring a Laravel developer?",
+    title: "Hiring a full-stack developer?",
     text: "Tell me the company and the role. Your mail app opens with them in the subject line.",
     field: "Company and role",
-    placeholder: "Acme, senior Laravel developer",
+    placeholder: "Acme, senior full-stack developer",
     send: "Write to me",
     subject: "Role",
     portraitAlt: "Hayk Grigoryan",
@@ -85,9 +87,10 @@ const en: V4 = {
 };
 
 const ru: V4 = {
-  name: ["Айк Григорян", "Laravel + React"],
+  name: ["Айк Григорян", "Full-stack разработчик"],
+  stack: "PHP/Laravel · React/Next.js · Vue/Nuxt · TypeScript",
   sentence:
-    "Full-stack разработчик из Еревана. Шесть лет делаю бэкенды на Laravel с React или Vue, в основном платежи и большие данные. Открыт к удалённой работе.",
+    "Живу в Ереване, в разработке шесть лет. Бэкенды на Laravel с React или Vue, в основном платежи и большие данные. Открыт к удалённой работе.",
   links: { work: "Опыт", demos: "Демо", contact: "Контакты" },
   exp: {
     title: "Шесть лет, четыре команды",
@@ -132,10 +135,10 @@ const ru: V4 = {
     eduTitle: "Образование",
   },
   contact: {
-    title: "Ищете Laravel-разработчика?",
+    title: "Ищете full-stack разработчика?",
     text: "Напишите компанию и роль. Откроется почта с ними в теме письма.",
     field: "Компания и роль",
-    placeholder: "Acme, senior Laravel-разработчик",
+    placeholder: "Acme, senior full-stack разработчик",
     send: "Написать",
     subject: "Вакансия",
     portraitAlt: "Айк Григорян",

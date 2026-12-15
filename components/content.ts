@@ -63,9 +63,9 @@ const aiCaseEn: Case = {
 };
 
 const en: Dict = {
-  title: "Full-stack developer Laravel, React · Yerevan | Hayk Grigoryan",
+  title: "Hayk Grigoryan | Full-stack developer · Yerevan",
   description:
-    "Full-stack developer in Yerevan, 6+ years. Laravel/PHP backends, React/Next.js and Vue/Nuxt frontends, payments, bank gateways, queues and Redis. Open to remote.",
+    "Full-stack developer, 6+ years, Yerevan. PHP/Laravel, React/Next.js, Vue/Nuxt, TypeScript: payments, bank gateways, queues and Redis. Open to remote.",
   skip: "Skip to content",
   nav: { work: "Experience", cases: "Projects", stack: "Stack", contact: "Contact" },
   theme: "Switch light or dark theme",
@@ -182,9 +182,9 @@ const en: Dict = {
 };
 
 const ru: Dict = {
-  title: "Full-stack разработчик Laravel, React · Ереван | Айк Григорян",
+  title: "Айк Григорян | Full-stack разработчик · Ереван",
   description:
-    "Full-stack разработчик из Еревана, 6+ лет. Laravel/PHP бэкенд, React/Next.js и Vue/Nuxt фронтенд, платежи, банковские шлюзы, очереди и Redis. Открыт к удалёнке.",
+    "Full-stack разработчик, 6+ лет, Ереван. PHP/Laravel, React/Next.js, Vue/Nuxt, TypeScript: платежи, банковские шлюзы, очереди и Redis. Открыт к удалёнке.",
   skip: "К содержимому",
   nav: { work: "Опыт", cases: "Проекты", stack: "Стек", contact: "Контакты" },
   theme: "Сменить светлую или тёмную тему",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { isExternal } from "./ext";
 
 export type Cmd = { id: string; label: string; group: string; href?: string; action?: "copy-email" | "theme"; hint?: string };
 
@@ -54,7 +55,7 @@ export default function CommandPalette({ items, t }: { items: Cmd[]; t: { open: 
       try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
     } else if (c.href) {
       if (c.href.startsWith("#")) document.querySelector(c.href)?.scrollIntoView({ behavior: "smooth" });
-      else if (c.href.startsWith("http")) window.open(c.href, "_blank", "noopener");
+      else if (isExternal(c.href)) window.open(c.href, "_blank", "noopener,noreferrer");
       else location.href = c.href;
     }
   };

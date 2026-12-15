@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ext } from "./ext";
 
 type Item = { name: string; href: string; what: string; when: string; img: string; alt: string };
 
@@ -16,7 +17,7 @@ export default function Ledger({ items }: { items: Item[] }) {
             {i < 3 && (
               <img src={it.img} alt="" width={960} height={720} loading="lazy" decoding="async" className="mt-6 aspect-[4/3] w-full object-cover object-top lg:hidden" />
             )}
-            <a href={it.href} rel="noopener" className="ledger-row" onFocus={() => setOn(i)}>
+            <a href={it.href} {...ext(it.href)} className="ledger-row" onFocus={() => setOn(i)}>
               <span className="ledger-name t-sub">
                 {it.name}
                 <svg aria-hidden="true" width="0.5em" height="0.5em" viewBox="0 0 12 12" className="ml-2 inline-block align-baseline">

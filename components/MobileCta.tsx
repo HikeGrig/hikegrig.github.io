@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { EMAIL } from "./content";
+import { ext } from "./ext";
 
 // Phones only: past the hero, Email + CV come up when the visitor scrolls back up (looking for
 // something), and get out of the way while reading down. Never over the contact block.
@@ -32,7 +33,7 @@ export default function MobileCta({ t }: { t: { email: string; cv: string; label
   return (
     <nav aria-label={t.label} className={`mcta lg:hidden ${show ? "show" : ""}`} inert={!show}>
       <a className="btn" href={`mailto:${EMAIL}`}>{t.email}</a>
-      <a className="btn btn-alt" href="/Hayk-Grigoryan-CV.pdf" download>{t.cv}</a>
+      <a className="btn btn-alt" href="/Hayk-Grigoryan-CV.pdf" {...ext("/Hayk-Grigoryan-CV.pdf")}>{t.cv}</a>
     </nav>
   );
 }

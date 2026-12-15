@@ -9,7 +9,6 @@ export default function HireForm({ t }: { t: { field: string; placeholder: strin
   const href = `mailto:${EMAIL}?subject=${encodeURIComponent(v.trim() ? `${t.subject}: ${v.trim()}` : t.subject)}`;
   return (
     <form
-      action={`mailto:${EMAIL}`}
       onSubmit={(e) => { e.preventDefault(); location.href = href; }}
       className="flex flex-col gap-3 sm:flex-row"
     >

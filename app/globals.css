@@ -188,7 +188,7 @@ body {
   .code pre { font-variant-ligatures: none; margin: 0; padding: 1rem 1.1rem; background: transparent !important; font-family: var(--font-mono); tab-size: 4; }
 
   .lot-big { width: 100%; padding: .1em 0 .12em; font-size: clamp(2.25rem, 1rem + 6.4vw, 8.25rem); font-weight: 850; letter-spacing: -.04em; line-height: 1; background: transparent; color: var(--fg); border: 0; border-bottom: 4px solid var(--fg); }
-  .lot-big::placeholder { color: color-mix(in srgb, var(--fg) 28%, transparent); }
+  .lot-big::placeholder { color: color-mix(in srgb, var(--fg) 55%, transparent); }
   .lot-big:focus { outline: none; border-bottom-color: var(--accent); }
   .lot-big::-webkit-search-cancel-button { display: none; }
   .sortbtn { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; padding-inline: .25rem; transition: color .2s; }

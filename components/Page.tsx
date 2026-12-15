@@ -291,7 +291,7 @@ export default function Page({ locale }: { locale: Locale }) {
         <section id="contact" aria-labelledby="contact-h" className="sect frame pb-[var(--gap)]">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
             <div className="grid content-start gap-8">
-              <h2 id="contact-h" className="t-head max-w-[13ch]" {...R(0)}>{v.contact.title}</h2>
+              <h2 id="contact-h" className="t-head max-w-[20ch]" {...R(0)}>{v.contact.title}</h2>
               <p className="t-lead max-w-[40ch] text-pretty" {...R(1)}>{v.contact.text}</p>
               <div {...R(2)}><HireForm t={v.contact} /></div>
               <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2" {...R(3)}>

@@ -4,41 +4,42 @@
 
 /* v4 tokens. Palette "Post red, mustard": bone ground, one ink, red fields at the open and the close.
    Mustard, maroon and slate blue only as whole frames. Slate blue also fills the one button. */
+/* v5 tokens, "the quiet instrument". Palette "Plum-black and pink": plum-black bands open and close the page,
+   a white middle with navy-black text. Pink only on the one primary action. */
 :root {
-  --bg: #e2dccf;
-  --surface: #d7d0c1;
-  --fg: #2a1110;
-  --muted: #6b524c;
-  --accent: #4a6f84;
-  --on-accent: #ffffff;
-  --red: #dc1928;
-  --on-red: #ffffff;
-  --maroon: #952625;
-  --mustard: #e0a912;
-  --on-mustard: #2a1110;
-  --slate: #4a6f84;
-  --ui-line: #bfb6a4;      /* lines inside interface fragments only (data-ui) */
-  --code-bg: #1d1413;
-  --ok: #2f6b3a;
+  --bg: #ffffff;
+  --surface: #f4eff3;
+  --fg: #101421;
+  --muted: #5d5866;
+  --accent: #ff488b;
+  --on-accent: #0d060b;
+  --band: #0d060b;
+  --band-fg: #ffffff;
+  --band-muted: #a89ea6;
+  --plum: #470c35;
+  --mustard: #ff488b;          /* old name, still read by the demo components: now the accent */
+  --on-mustard: #0d060b;
+  --maroon: #470c35;
+  --slate: #101421;
+  --ui-line: #d9d1d7;
+  --code-bg: #1b0e17;
+  --ok: #1f6b3a;
   --warn: #8a5a00;
   --err: #b3141f;
-  --gap: clamp(7.5rem, 4rem + 8vw, 13rem);   /* between sections: 120–208px */
-  --m: clamp(1rem, 0.5rem + 2vw, 2rem);       /* the one outer margin */
+  --gap: clamp(6rem, 4rem + 4vw, 8.75rem);    /* between sections: 96–140px */
+  --m: clamp(1.25rem, 0.75rem + 1.5vw, 2rem); /* the one outer margin */
+  --col: 40rem;                               /* the column */
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 .dark {
-  --bg: #1a1211;
-  --surface: #241a18;
-  --fg: #efe7da;
-  --muted: #b5a49c;
-  --accent: #8fb3c8;
-  --on-accent: #10202a;
-  --red: #c41422;
-  --maroon: #6e1d1c;
-  --mustard: #b98a0d;
-  --on-mustard: #1a1211;
-  --slate: #2f4b5b;
-  --ui-line: #3a2c29;
+  --bg: #0d060b;
+  --surface: #1b0e17;
+  --fg: #ffffff;
+  --muted: #a89ea6;
+  --band: #0d060b;
+  --plum: #470c35;
+  --slate: #470c35;
+  --ui-line: #33202d;
   --ok: #7cc48a;
   --warn: #e2b04a;
   --err: #ff7b72;
@@ -79,7 +80,7 @@ body {
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;
 }
-::selection { background: var(--mustard); color: var(--on-mustard); }
+::selection { background: var(--accent); color: var(--on-accent); }
 
 @layer components {
   .frame { width: 100%; padding-inline: var(--m); }
@@ -217,4 +218,78 @@ body {
   @media (min-width: 640px) { .mcta { display: none; } }
   .mcta .btn { flex: 1; }
   .mcta .btn-alt { background: var(--bg); color: var(--fg); }
+
+  /* ---------- v5 layout: one column at 22% of the width, a picture plate beside it ---------- */
+  .col { width: min(var(--col), 100% - 2 * var(--m)); margin-inline: auto; }
+  @media (min-width: 1024px) { .col { margin-left: 22vw; margin-right: 0; } }
+  .band { background: var(--band); color: var(--band-fg); --fg: var(--band-fg); --muted: var(--band-muted); --surface: #1b0e17; }
+  .band :where(a, button):focus-visible { outline-color: var(--band-fg); }
+  .paper { background: var(--bg); }
+  .hero { min-height: 100svh; display: flex; flex-direction: column; padding-bottom: clamp(3rem, 8svh, 6rem); }
+  .hero-col { margin-top: clamp(4rem, 22svh, 14rem); }
+  .t-display { font-size: clamp(2.75rem, .6rem + 5.4vw, 6rem); line-height: .98; letter-spacing: -.035em; font-weight: 600; white-space: nowrap; }
+  .t-head { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 600; text-wrap: balance; }
+  .t-state { font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem); line-height: 1.2; letter-spacing: -.015em; font-weight: 500; max-width: 24ch; }
+  .btn { background: var(--fg); color: var(--bg); min-height: 48px; }
+  .btn:hover { background: color-mix(in srgb, var(--fg) 85%, var(--bg)); }
+  .btn-accent { background: var(--accent); color: var(--on-accent); }
+  .btn-accent:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
+  .btn-sm { min-height: 44px; padding: 0 1.1rem; }
+
+  .plate { display: none; }
+  @media (min-width: 1200px) {
+    .plate { display: block; position: fixed; z-index: 5; top: 50%; right: var(--m); width: min(26rem, calc(78vw - var(--col) - 4rem - var(--m))); translate: 0 -50%; margin: 0; transition: opacity .6s var(--ease); }
+    .plate[data-off] { opacity: 0; pointer-events: none; }
+  }
+  .plate-frame { position: relative; aspect-ratio: 4 / 3; background: var(--surface); overflow: hidden; }
+  .plate-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; opacity: 0; transition: opacity 1.6s ease; }
+  .plate-frame img[data-on] { opacity: 1; }
+  .plate figcaption { margin-top: .6rem; font-size: .875rem; line-height: 1.45; color: var(--muted); min-height: 2.6em; }
+
+  .xp { padding: 1.25rem 1rem; margin-inline: -1rem; }
+  .xp:nth-child(odd) { background: var(--surface); }
+
+  .paystate { position: relative; }
+  .paystate-word { margin-top: .6rem; font-size: 1.0625rem; color: var(--muted); }
+  @media (min-width: 1024px) { .paystate-word { position: absolute; top: 1.25rem; right: calc(100% + 2rem); margin: 0; font-size: 1.375rem; text-align: right; white-space: nowrap; } }
+  .payrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; padding: 1.1rem 1.25rem; background: var(--bg); border: 1px solid var(--ui-line); transition: border-color .3s, background-color .3s; }
+  .payrow[data-state="paid"] { background: var(--surface); }
+  .payrow[data-state="paying"] { border-color: var(--fg); }
+  .paystamp { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; font-weight: 600; border: 1px solid var(--ui-line); }
+  .payrow[data-state="paid"] .paystamp { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+  .reads { width: 100%; border-collapse: collapse; }
+  .reads th { text-align: left; font-weight: 500; font-size: .9375rem; color: var(--muted); padding: .5rem .75rem; }
+  .reads td { padding: .8rem .75rem; }
+  .reads tbody tr:nth-child(odd) { background: var(--surface); }
+  .reads code { font-size: .9375rem; }
+
+  .points { display: grid; gap: .75rem; }
+  .points li { padding-left: 1.25rem; position: relative; text-wrap: pretty; }
+  .points li::before { content: ""; position: absolute; left: 0; top: .7em; width: .4rem; height: .4rem; background: var(--fg); }
+
+  .ledger li { transition: color .25s; }
+  .ledger[data-dim] li:not([data-on]) { color: var(--muted); }
+  .ledger-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; padding-block: .8rem; min-height: 44px; }
+  .ledger-what { grid-column: 1 / -1; font-size: .9375rem; color: var(--muted); grid-row: 2; }
+  .ledger-when { grid-row: 1; grid-column: 2; font-size: .9375rem; color: var(--muted); }
+  @media (min-width: 640px) {
+    .ledger-row { grid-template-columns: 40% minmax(0, 1fr) auto; align-items: baseline; gap: 1rem; }
+    .ledger-what { grid-row: 1; grid-column: 2; }
+    .ledger-when { grid-column: 3; text-align: right; }
+  }
+
+  .rows > div { display: grid; gap: .15rem 1.5rem; padding: .8rem 1rem; margin-inline: -1rem; }
+  .rows > div:nth-child(odd) { background: var(--surface); }
+  @media (min-width: 640px) { .rows > div { grid-template-columns: 11rem minmax(0, 1fr); } }
+
+  .contact { padding-top: clamp(7rem, 5rem + 5vw, 10rem); }
+  .contact-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.25rem; margin-top: 3rem; align-items: start; }
+  @media (min-width: 640px) { .contact-row { grid-template-columns: 10rem minmax(0, 1fr); gap: 2rem; } }
+  .contact-pic { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; }
+  .foot { display: grid; gap: .5rem 2rem; margin-top: 30svh; padding-bottom: 1.9rem; font-size: .9375rem; color: var(--band-muted); }
+  .foot a { color: var(--band-fg); min-height: 44px; }
+  @media (min-width: 900px) { .foot { grid-template-columns: 1fr auto 1fr; align-items: center; } }
 }
+/* v5: the hero name may run wider than the column; the reveal mask must not crop it sideways */
+.hero-col .mask { width: max-content; max-width: calc(100vw - 2 * var(--m)); }

@@ -12,8 +12,8 @@ export default function CodeTabs({ files, label, note }: { files: { name: string
     document.getElementById(`${id}-t${n}`)?.focus();
   };
   return (
-    <div className="code overflow-hidden rounded-xl border border-line bg-bg">
-      <div role="tablist" aria-label={label} className="flex overflow-x-auto border-b border-line bg-surface/60" onKeyDown={onKey}>
+    <div data-ui className="code overflow-hidden">
+      <div role="tablist" aria-label={label} className="flex overflow-x-auto bg-black/25" onKeyDown={onKey}>
         {files.map((f, n) => (
           <button
             key={f.name}
@@ -26,12 +26,12 @@ export default function CodeTabs({ files, label, note }: { files: { name: string
             onClick={() => setI(n)}
             className="tab"
           >
-            {f.name}
+            <code>{f.name}</code>
           </button>
         ))}
       </div>
-      <div id={`${id}-p`} role="tabpanel" aria-labelledby={`${id}-t${i}`} tabIndex={0} className="max-h-[420px] overflow-auto text-[12.5px] leading-relaxed" dangerouslySetInnerHTML={{ __html: files[i].html }} />
-      <p className="border-t border-line px-4 py-2 text-xs text-muted">{note}</p>
+      <div id={`${id}-p`} role="tabpanel" aria-labelledby={`${id}-t${i}`} tabIndex={0} className="max-h-[440px] overflow-auto text-[13px] leading-relaxed" dangerouslySetInnerHTML={{ __html: files[i].html }} />
+      <p className="bg-black/25 px-4 py-2.5 text-[13px] text-[#c9bcb5]">{note}</p>
     </div>
   );
 }

@@ -47,45 +47,38 @@ export default function Pipeline({ nodes, scenarios, ui, name }: { nodes: PNode[
   const done = !running && step >= sc.events.length - 1;
 
   return (
-    <div className="demo rounded-xl border border-line bg-surface/60 p-4 sm:p-5">
+    <div data-ui className="demo bg-surface p-4 sm:p-6">
       <div role="group" aria-label={ui.scenarios} className="flex flex-wrap gap-2">
         {scenarios.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            onClick={() => start(s.id)}
-            aria-pressed={s.id === sid}
-            className="chip"
-          >
+          <button key={s.id} type="button" onClick={() => start(s.id)} aria-pressed={s.id === sid} className="chip">
             {s.label}
           </button>
         ))}
       </div>
 
-      <ol className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label={name}>
-        {nodes.map((n, i) => {
+      <ol className="mt-5 grid grid-cols-2 gap-1.5 sm:grid-cols-4" aria-label={name}>
+        {nodes.map((n) => {
           const state = n.id === active ? "active" : visited.has(n.id) ? "done" : "idle";
           return (
             <li key={n.id} data-state={state} data-tone={n.id === active ? lastTone : undefined} className="node">
-              <span className="font-mono text-[10px] text-muted">{String(i + 1).padStart(2, "0")}</span>
-              <span className="block text-sm font-medium leading-tight">{n.label}</span>
-              <span className="block truncate font-mono text-[11px] text-muted">{n.sub}</span>
+              <span className="block text-[15px] font-semibold leading-tight">{n.label}</span>
+              <code className="block truncate text-[13px] text-muted">{n.sub}</code>
             </li>
           );
         })}
         <li className="node result" aria-live="polite">
-          <span className="font-mono text-[10px] text-muted">{ui.status}</span>
-          <span className="block font-mono text-sm font-semibold" data-status={status ?? "idle"}>{status ?? "—"}</span>
+          <span className="text-[13px] opacity-80">{ui.status}</span>
+          <code className="block text-[15px] font-semibold" data-status={status ?? "idle"}>{status ?? "—"}</code>
           {ui.counter && (
-            <span className="block font-mono text-[11px] text-muted">
-              {ui.counter}: <b className="text-fg">{count ?? 0}</b>
+            <span className="block text-[13px] opacity-80">
+              {ui.counter}: <b className="text-[15px]">{count ?? 0}</b>
             </span>
           )}
         </li>
       </ol>
 
       <div className="mt-4 flex justify-end">
-        <button type="button" className="btn btn-primary !min-h-10 !px-4 text-sm" onClick={() => start()} disabled={running}>
+        <button type="button" className="btn" onClick={() => start()} disabled={running}>
           {done ? ui.again : ui.run}
         </button>
       </div>
@@ -95,16 +88,16 @@ export default function Pipeline({ nodes, scenarios, ui, name }: { nodes: PNode[
         role="log"
         aria-live="polite"
         aria-label={ui.log}
-        className="mt-3 h-44 overflow-y-auto rounded-lg border border-line bg-bg p-3 font-mono text-xs leading-relaxed"
+        className="mt-3 h-44 overflow-y-auto bg-[#1d1413] p-3 text-[15px] leading-relaxed text-[#efe5df]"
       >
         <ol>
-        {shown.length === 0 && <li className="text-muted">{ui.idle}</li>}
-        {shown.map((e, i) => (
-          <li key={i} className="logline" data-tone={e.tone}>
-            <span className="text-muted">{nodes.find((n) => n.id === e.at)?.label.toLowerCase()} › </span>
-            {e.text}
-          </li>
-        ))}
+          {shown.length === 0 && <li className="text-[#b9aca6]">{ui.idle}</li>}
+          {shown.map((e, i) => (
+            <li key={i} className="logline" data-tone={e.tone}>
+              <span className="text-[#b9aca6]">{nodes.find((n) => n.id === e.at)?.label.toLowerCase()} › </span>
+              {e.text}
+            </li>
+          ))}
         </ol>
       </div>
     </div>

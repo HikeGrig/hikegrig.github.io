@@ -3,8 +3,8 @@ import { DICT, SITE, type Locale } from "./content";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0d0e" },
+    { media: "(prefers-color-scheme: light)", color: "#dc1928" },
+    { media: "(prefers-color-scheme: dark)", color: "#c41422" },
   ],
 };
 

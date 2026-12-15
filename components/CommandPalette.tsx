@@ -67,11 +67,10 @@ export default function CommandPalette({ items, t }: { items: Cmd[]; t: { open: 
 
   return (
     <>
-      <button type="button" onClick={open} className="kbd-btn" aria-keyshortcuts="Control+K Meta+K">
-        <span>{t.open}</span>
-        <kbd className="font-mono text-[11px]">{mac ? "⌘" : "Ctrl"} K</kbd>
+      <button type="button" onClick={open} className="kbd-btn" aria-keyshortcuts="Control+K Meta+K" aria-label={t.open} title={t.open}>
+        <kbd className="font-sans">{mac ? "⌘" : "Ctrl "}K</kbd>
       </button>
-      <dialog ref={ref} aria-label={t.title} className="palette" onClick={(e) => e.target === ref.current && ref.current?.close()}>
+      <dialog ref={ref} aria-label={t.title} data-ui className="palette" onClick={(e) => e.target === ref.current && ref.current?.close()}>
         <div onKeyDown={onKey}>
           <input
             ref={input}
@@ -83,7 +82,7 @@ export default function CommandPalette({ items, t }: { items: Cmd[]; t: { open: 
             aria-expanded="true"
             aria-controls="cmd-list"
             aria-activedescendant={list[sel] ? `cmd-${list[sel].id}` : undefined}
-            className="w-full border-b border-line bg-transparent px-4 py-3.5 text-base outline-none placeholder:text-muted"
+            className="w-full bg-surface px-4 py-4 text-base outline-none placeholder:text-muted"
           />
           <ul id="cmd-list" role="listbox" className="max-h-80 overflow-y-auto p-2">
             {list.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">{t.empty}</li>}
@@ -98,7 +97,7 @@ export default function CommandPalette({ items, t }: { items: Cmd[]; t: { open: 
                 className="cmd"
               >
                 <span>{c.label}</span>
-                <span className="font-mono text-[11px] text-muted">{c.hint ?? c.group}</span>
+                <span className="text-[13px] text-muted">{c.hint ?? c.group}</span>
               </li>
             ))}
           </ul>

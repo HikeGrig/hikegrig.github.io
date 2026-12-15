@@ -18,7 +18,7 @@ type V4 = {
 };
 
 const en: V4 = {
-  name: ["Hayk Grigoryan", "Full-stack developer"],
+  name: ["Hayk Grigoryan", "Full-stack"],
   stack: "PHP/Laravel · React/Next.js · Vue/Nuxt · TypeScript",
   sentence:
     "Based in Yerevan, six years in. Backends on Laravel with React or Vue on top, mostly payments and large data. Open to remote roles.",
@@ -87,7 +87,7 @@ const en: V4 = {
 };
 
 const ru: V4 = {
-  name: ["Айк Григорян", "Full-stack разработчик"],
+  name: ["Айк Григорян", "Full-stack"],
   stack: "PHP/Laravel · React/Next.js · Vue/Nuxt · TypeScript",
   sentence:
     "Живу в Ереване, в разработке шесть лет. Бэкенды на Laravel с React или Vue, в основном платежи и большие данные. Открыт к удалённой работе.",

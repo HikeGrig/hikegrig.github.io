@@ -56,6 +56,7 @@ export default function CommandPalette({ items, t }: { items: Cmd[]; t: { open: 
     } else if (c.href) {
       if (c.href.startsWith("#")) document.querySelector(c.href)?.scrollIntoView({ behavior: "smooth" });
       else if (isExternal(c.href)) window.open(c.href, "_blank", "noopener,noreferrer");
+      else if (/\.pdf$/i.test(c.href)) { const a = document.createElement("a"); a.href = c.href; a.download = ""; a.click(); }
       else location.href = c.href;
     }
   };

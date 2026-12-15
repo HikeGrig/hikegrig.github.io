@@ -95,7 +95,7 @@ export default function Page({ locale }: { locale: Locale }) {
           <p className="t-lead max-w-[40ch] text-pretty">{v.sentence}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a className="btn" href={`mailto:${EMAIL}`}>{t.ctaEmail}</a>
-            <a className="tl font-medium" href="/Hayk-Grigoryan-CV.pdf" {...ext("/Hayk-Grigoryan-CV.pdf")}>{t.ctaCv}</a>
+            <a className="tl font-medium" href="/Hayk-Grigoryan-CV.pdf" download>{t.ctaCv}</a>
           </div>
         </div>
       </header>
@@ -132,7 +132,7 @@ export default function Page({ locale }: { locale: Locale }) {
           </ol>
           <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between" {...R(5)}>
             <p className="t-small text-muted">{v.exp.studio}</p>
-            <a className="tl t-small font-medium" href="/Hayk-Grigoryan-CV.pdf" {...ext("/Hayk-Grigoryan-CV.pdf")}>{t.ctaCv}<Arrow /></a>
+            <a className="tl t-small font-medium" href="/Hayk-Grigoryan-CV.pdf" download>{t.ctaCv}<Arrow /></a>
           </div>
         </section>
 
@@ -297,7 +297,7 @@ export default function Page({ locale }: { locale: Locale }) {
               <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2" {...R(3)}>
                 <div className="sm:col-span-2"><dt className="t-small text-muted">Email</dt><dd className="font-medium"><CopyEmail label={x.copy.label} done={x.copy.done} /></dd></div>
                 <div><dt className="t-small text-muted">{v.contact.phone}</dt><dd><a className="tl font-medium" href={PHONE_HREF}>{PHONE}</a></dd></div>
-                <div><dt className="t-small text-muted">CV</dt><dd><a className="tl font-medium" href="/Hayk-Grigoryan-CV.pdf" {...ext("/Hayk-Grigoryan-CV.pdf")}>{t.ctaCv}</a></dd></div>
+                <div><dt className="t-small text-muted">CV</dt><dd><a className="tl font-medium" href="/Hayk-Grigoryan-CV.pdf" download>{t.ctaCv}</a></dd></div>
                 <div><dt className="t-small text-muted">LinkedIn</dt><dd><a className="tl font-medium" href={LINKEDIN} {...ext(LINKEDIN, "me")}>hayk-grigoryan</a></dd></div>
                 <div><dt className="t-small text-muted">GitHub</dt><dd><a className="tl font-medium" href={GITHUB} {...ext(GITHUB, "me")}>HikeGrig</a></dd></div>
               </dl>
@@ -322,7 +322,7 @@ export default function Page({ locale }: { locale: Locale }) {
                 <p className="t-small font-semibold">{c.title}</p>
                 <ul className="mt-2">
                   {c.links.map((l) => (
-                    <li key={l.href}><a className="tl t-small" href={l.href} {...ext(l.href, l.href.startsWith("http") ? "me" : "")}>{l.label}</a></li>
+                    <li key={l.href}><a className="tl t-small" href={l.href} {...ext(l.href, l.href.startsWith("http") ? "me" : "")} download={l.href.endsWith(".pdf") || undefined}>{l.label}</a></li>
                   ))}
                 </ul>
               </div>

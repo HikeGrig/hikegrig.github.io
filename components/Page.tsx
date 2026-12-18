@@ -226,6 +226,7 @@ export default function Page({ locale }: { locale: Locale }) {
             <div className="grid content-start gap-6" {...R(1)}>
               <p className="t-lead font-medium text-pretty">{v.team.statement}</p>
               <p className="max-w-[60ch] text-pretty">{x.team.case.did}</p>
+              {locale === "en" && <a className="tl w-fit font-medium" href="/ai-agent-setup/">Case study: AI agent setup<Arrow /></a>}
             </div>
           </div>
           <div className="mt-14" {...R(2)}>
